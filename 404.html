@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f4ec" />
+
+  <script>
+    (function (html) {
+      html.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        html.classList.add('motion-reduced');
+      }
+      var theme = 'light';
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'dark' || stored === 'umber' || stored === 'light') {
+          theme = stored;
+          html.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+      var themeColors = { light: '#f7f4ec', dark: '#0f172b', umber: '#1c1917' };
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', themeColors[theme]);
+      try {
+        if (sessionStorage.getItem('splashSeen') === '1') {
+          html.classList.add('splash-seen');
+        }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+
+  <title>Page not found | John Ebeagu</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/revalia.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/sour-gummy.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div class="page-transition" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <div class="splash-screen" data-splash aria-hidden="true">
+    <div class="splash-particles" data-splash-particles></div>
+    <img src="/favicon.svg" alt="" width="96" height="96" class="splash-logo" data-splash-logo />
+  </div>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container-page flex flex-wrap items-center justify-between gap-4 py-4">
+      <a href="/" class="inline-flex items-center" aria-label=" John Ebeagu">
+        <img src="/favicon.svg" alt="" width="40" height="40" class="h-10 w-10" />
+      </a>
+      <nav aria-label="Primary" class="hidden lg:block">
+        <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
+          <li><a href="/#work" class="hover:text-ink">Work</a></li>
+          <li><a href="/#experience" class="hover:text-ink">Experience</a></li>
+          <li><a href="/#about" class="hover:text-ink">About</a></li>
+          <li><a href="/#contact" class="hover:text-ink">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" data-theme-toggle class="theme-toggle" aria-label="Change color theme">
+          <svg data-theme-icon="light" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg data-theme-icon="dark" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg data-theme-icon="umber" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2c4 5 7 9.5 7 13a7 7 0 0 1-14 0c0-3.5 3-8 7-13z"></path>
+          </svg>
+          <span data-theme-toggle-label></span>
+        </button>
+        <details class="nav-mobile">
+          <summary class="nav-toggle" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+          </summary>
+          <nav aria-label="Primary (mobile)" class="nav-drawer">
+            <ul class="flex flex-col gap-1">
+              <li><a href="/#work" class="nav-drawer-link">Work</a></li>
+              <li><a href="/#experience" class="nav-drawer-link">Experience</a></li>
+              <li><a href="/#about" class="nav-drawer-link">About</a></li>
+              <li><a href="/#contact" class="nav-drawer-link">Contact</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="container-page py-20 lg:py-28" data-reveal>
+    <p class="kicker mb-2">404</p>
+    <h1 class="h-section mb-4">Page not found</h1>
+    <p class="measure mb-6 text-ink-muted">
+      That page doesn't exist. It may have moved, or the link may be out of date.
+    </p>
+    <a href="/" class="btn">Back to homepage</a>
+  </main>
+
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <path id="wm-F" d="M0,10L10,0L117,0L126,9L126,27L117,36L40,36L40,72L97,72L106,81L106,99L97,108L40,108L40,170L30,180L10,180L0,170Z" />
+      <path id="wm-A" d="M73.3,6.4L83,0L97,0L106.7,6.4L176.1,170.8L170,180L145.8,180L132.2,171L128.4,162L51.6,162L47.8,171L34.2,180L10,180L3.9,170.8ZM93.9,80.3L86.1,80.3L70.7,116.8L76.8,126L103.2,126L109.3,116.8Z" />
+      <path id="wm-O" d="M36,0L120,0L156,36L156,144L120,180L36,180L0,144L0,36ZM57.1,36L36,57.1L36,122.9L57.1,144L98.9,144L120,122.9L120,57.1L98.9,36Z" />
+      <path id="wm-B" d="M0,10L10,0L116,0L140,24L140,68L122,86L146,110L146,152L118,180L10,180L0,170ZM40,45L49,36L102,36L108,42L108,66L102,72L49,72L40,63ZM40,117L49,108L106,108L112,114L112,138L106,144L49,144L40,135Z" />
+      <path id="wm-R" d="M0,10L10,0L84,0C114,0 134,21.6 134,54C134,68.1 128.3,80.2 120.2,89.3L154.2,170.8L148,180L124,180L110.2,170.8L84,108L40,108L40,170L30,180L10,180L0,170ZM40,45L49,36L84,36C92.4,36 98,43.2 98,54C98,64.8 89.6,72 84,72L49,72L40,63Z" />
+      <path id="wm-H" d="M0,10L10,0L30,0L40,10L40,72L106,72L106,10L116,0L136,0L146,10L146,170L136,180L116,180L106,170L106,108L40,108L40,170L30,180L10,180L0,170Z" />
+      <path id="wm-N" d="M0,10L10,0L40,0L110,106L110,10L120,0L140,0L150,10L150,170L140,180L110,180L40,74L40,170L30,180L10,180L0,170Z" />
+      <path id="wm-S" d="M0,10L10,0L125,0L134,9L134,27L125,36L40,36L40,72L124,72L134,82L134,170L124,180L9,180L0,171L0,153L9,144L94,144L94,108L10,108L0,98Z" />
+      <path id="wm-E" d="M0,10L10,0L117,0L126,9L126,27L117,36L40,36L40,72L97,72L106,81L106,99L97,108L40,108L40,144L117,144L126,153L126,171L117,180L10,180L0,170Z" />
+      <path id="wm-G" d="M36,0L120,0L148.9,28.9L146,36L57.1,36L36,57.1L36,122.9L57.1,144L120,144L120,108L89,108L80,99L80,81L89,72L146,72L156,82L156,144L120,180L36,180L0,144L0,36Z" />
+      <path id="wm-U" d="M0,10L10,0L30,0L40,10L40,122.9L61.1,144L84.9,144L106,122.9L106,10L116,0L136,0L146,10L146,144L110,180L36,180L0,144Z" />
+      <path id="wm-J" d="M64,10L74,0L94,0L104,10L104,144L68,180L9,180L0,171L0,153L9,144L42.9,144L64,122.9Z" />
+    </defs>
+  </svg>
+
+  <footer class="site-footer rule-top">
+    <div class="footer-dissolve" aria-hidden="true"></div>
+
+    <div class="footer-wordmark" role="img" aria-label="John Ebeagu">
+      <svg
+        class="footer-wordmark-desktop hidden lg:block"
+        data-wordmark
+        data-ink-radius="171"
+        viewBox="0 0 1804 324"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="wm-ink-warp-d" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="warped" />
+            <feGaussianBlur in="warped" stdDeviation="4" result="soft" />
+            <feComponentTransfer in="soft">
+              <feFuncA type="linear" slope="3.4" intercept="-0.95" />
+            </feComponentTransfer>
+          </filter>
+          <mask id="wm-ink-mask-d" maskUnits="userSpaceOnUse" x="0" y="0" width="1804" height="324">
+            <g filter="url(#wm-ink-warp-d)">
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" />
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" opacity="0.85" />
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" opacity="0.7" />
+            </g>
+          </mask>
+        </defs>
+
+        <!-- rulers sit below the glyph layer, so no rule can cut a letter -->
+        <g class="wm-rulers">
+          <line class="wm-datum" x1="0" y1="30" x2="1804" y2="30" />
+          <line class="wm-datum" x1="0" y1="294" x2="1804" y2="294" />
+          <g class="wm-tick" data-edge="top"><line x1="14" y1="0" x2="14" y2="11" /><line x1="62" y1="0" x2="62" y2="5" /><line x1="110" y1="0" x2="110" y2="5" /><line x1="158" y1="0" x2="158" y2="5" /><line x1="206" y1="0" x2="206" y2="5" /><line x1="254" y1="0" x2="254" y2="11" /><line x1="302" y1="0" x2="302" y2="5" /><line x1="350" y1="0" x2="350" y2="5" /><line x1="398" y1="0" x2="398" y2="5" /><line x1="446" y1="0" x2="446" y2="5" /><line x1="494" y1="0" x2="494" y2="11" /><line x1="542" y1="0" x2="542" y2="5" /><line x1="590" y1="0" x2="590" y2="5" /><line x1="638" y1="0" x2="638" y2="5" /><line x1="686" y1="0" x2="686" y2="5" /><line x1="734" y1="0" x2="734" y2="11" /><line x1="782" y1="0" x2="782" y2="5" /><line x1="830" y1="0" x2="830" y2="5" /><line x1="878" y1="0" x2="878" y2="5" /><line x1="926" y1="0" x2="926" y2="5" /><line x1="974" y1="0" x2="974" y2="11" /><line x1="1022" y1="0" x2="1022" y2="5" /><line x1="1070" y1="0" x2="1070" y2="5" /><line x1="1118" y1="0" x2="1118" y2="5" /><line x1="1166" y1="0" x2="1166" y2="5" /><line x1="1214" y1="0" x2="1214" y2="11" /><line x1="1262" y1="0" x2="1262" y2="5" /><line x1="1310" y1="0" x2="1310" y2="5" /><line x1="1358" y1="0" x2="1358" y2="5" /><line x1="1406" y1="0" x2="1406" y2="5" /><line x1="1454" y1="0" x2="1454" y2="11" /><line x1="1502" y1="0" x2="1502" y2="5" /><line x1="1550" y1="0" x2="1550" y2="5" /><line x1="1598" y1="0" x2="1598" y2="5" /><line x1="1646" y1="0" x2="1646" y2="5" /><line x1="1694" y1="0" x2="1694" y2="11" /><line x1="1742" y1="0" x2="1742" y2="5" /><line x1="1790" y1="0" x2="1790" y2="5" /></g>
+          <g class="wm-tick" data-edge="bottom"><line x1="14" y1="324" x2="14" y2="313" /><line x1="62" y1="324" x2="62" y2="319" /><line x1="110" y1="324" x2="110" y2="319" /><line x1="158" y1="324" x2="158" y2="319" /><line x1="206" y1="324" x2="206" y2="319" /><line x1="254" y1="324" x2="254" y2="313" /><line x1="302" y1="324" x2="302" y2="319" /><line x1="350" y1="324" x2="350" y2="319" /><line x1="398" y1="324" x2="398" y2="319" /><line x1="446" y1="324" x2="446" y2="319" /><line x1="494" y1="324" x2="494" y2="313" /><line x1="542" y1="324" x2="542" y2="319" /><line x1="590" y1="324" x2="590" y2="319" /><line x1="638" y1="324" x2="638" y2="319" /><line x1="686" y1="324" x2="686" y2="319" /><line x1="734" y1="324" x2="734" y2="313" /><line x1="782" y1="324" x2="782" y2="319" /><line x1="830" y1="324" x2="830" y2="319" /><line x1="878" y1="324" x2="878" y2="319" /><line x1="926" y1="324" x2="926" y2="319" /><line x1="974" y1="324" x2="974" y2="313" /><line x1="1022" y1="324" x2="1022" y2="319" /><line x1="1070" y1="324" x2="1070" y2="319" /><line x1="1118" y1="324" x2="1118" y2="319" /><line x1="1166" y1="324" x2="1166" y2="319" /><line x1="1214" y1="324" x2="1214" y2="313" /><line x1="1262" y1="324" x2="1262" y2="319" /><line x1="1310" y1="324" x2="1310" y2="319" /><line x1="1358" y1="324" x2="1358" y2="319" /><line x1="1406" y1="324" x2="1406" y2="319" /><line x1="1454" y1="324" x2="1454" y2="313" /><line x1="1502" y1="324" x2="1502" y2="319" /><line x1="1550" y1="324" x2="1550" y2="319" /><line x1="1598" y1="324" x2="1598" y2="319" /><line x1="1646" y1="324" x2="1646" y2="319" /><line x1="1694" y1="324" x2="1694" y2="313" /><line x1="1742" y1="324" x2="1742" y2="319" /><line x1="1790" y1="324" x2="1790" y2="319" /></g>
+          <g class="wm-cross"><line x1="10" y1="16" x2="22" y2="16" /><line x1="16" y1="10" x2="16" y2="22" /></g>
+          <g class="wm-cross"><line x1="1782" y1="16" x2="1794" y2="16" /><line x1="1788" y1="10" x2="1788" y2="22" /></g>
+          <g class="wm-cross"><line x1="10" y1="308" x2="22" y2="308" /><line x1="16" y1="302" x2="16" y2="314" /></g>
+          <g class="wm-cross"><line x1="1782" y1="308" x2="1794" y2="308" /><line x1="1788" y1="302" x2="1788" y2="314" /></g>
+        </g>
+
+        <!-- glyph geometry: closed block contours, hairline stroke -->
+        <g class="wm-outline">
+          <use href="#wm-J" x="28" y="72" />
+          <use href="#wm-O" x="160" y="72" />
+          <use href="#wm-H" x="344" y="72" />
+          <use href="#wm-N" x="518" y="72" />
+          <use href="#wm-E" x="756" y="72" />
+          <use href="#wm-B" x="910" y="72" />
+          <use href="#wm-E" x="1084" y="72" />
+          <use href="#wm-A" x="1238" y="72" />
+          <use href="#wm-G" x="1446" y="72" />
+          <use href="#wm-U" x="1630" y="72" />
+        </g>
+
+        <g class="wm-extension">
+          <line x1="28" y1="30" x2="28" y2="62" /><line x1="28" y1="262" x2="28" y2="294" />
+          <line x1="132" y1="30" x2="132" y2="62" /><line x1="132" y1="262" x2="132" y2="294" />
+          <line x1="160" y1="30" x2="160" y2="62" /><line x1="160" y1="262" x2="160" y2="294" />
+          <line x1="316" y1="30" x2="316" y2="62" /><line x1="316" y1="262" x2="316" y2="294" />
+          <line x1="344" y1="30" x2="344" y2="62" /><line x1="344" y1="262" x2="344" y2="294" />
+          <line x1="490" y1="30" x2="490" y2="62" /><line x1="490" y1="262" x2="490" y2="294" />
+          <line x1="518" y1="30" x2="518" y2="62" /><line x1="518" y1="262" x2="518" y2="294" />
+          <line x1="668" y1="30" x2="668" y2="62" /><line x1="668" y1="262" x2="668" y2="294" />
+          <line x1="756" y1="30" x2="756" y2="62" /><line x1="756" y1="262" x2="756" y2="294" />
+          <line x1="882" y1="30" x2="882" y2="62" /><line x1="882" y1="262" x2="882" y2="294" />
+          <line x1="910" y1="30" x2="910" y2="62" /><line x1="910" y1="262" x2="910" y2="294" />
+          <line x1="1056" y1="30" x2="1056" y2="62" /><line x1="1056" y1="262" x2="1056" y2="294" />
+          <line x1="1084" y1="30" x2="1084" y2="62" /><line x1="1084" y1="262" x2="1084" y2="294" />
+          <line x1="1210" y1="30" x2="1210" y2="62" /><line x1="1210" y1="262" x2="1210" y2="294" />
+          <line x1="1238" y1="30" x2="1238" y2="62" /><line x1="1238" y1="262" x2="1238" y2="294" />
+          <line x1="1418" y1="30" x2="1418" y2="62" /><line x1="1418" y1="262" x2="1418" y2="294" />
+          <line x1="1446" y1="30" x2="1446" y2="62" /><line x1="1446" y1="262" x2="1446" y2="294" />
+          <line x1="1602" y1="30" x2="1602" y2="62" /><line x1="1602" y1="262" x2="1602" y2="294" />
+          <line x1="1630" y1="30" x2="1630" y2="62" /><line x1="1630" y1="262" x2="1630" y2="294" />
+          <line x1="1776" y1="30" x2="1776" y2="62" /><line x1="1776" y1="262" x2="1776" y2="294" />
+        </g>
+
+        <!-- hover fill: the same geometry, filled, revealed through the ink mask -->
+        <g class="wm-fill" mask="url(#wm-ink-mask-d)">
+          <use href="#wm-J" x="28" y="72" />
+          <use href="#wm-O" x="160" y="72" />
+          <use href="#wm-H" x="344" y="72" />
+          <use href="#wm-N" x="518" y="72" />
+          <use href="#wm-E" x="756" y="72" />
+          <use href="#wm-B" x="910" y="72" />
+          <use href="#wm-E" x="1084" y="72" />
+          <use href="#wm-A" x="1238" y="72" />
+          <use href="#wm-G" x="1446" y="72" />
+          <use href="#wm-U" x="1630" y="72" />
+        </g>
+
+        <rect class="wm-joint" x="620" y="140" width="8" height="8" />
+        <rect class="wm-joint" x="200" y="248" width="8" height="8" />
+        <rect class="wm-joint" x="1522" y="140" width="8" height="8" />
+        <rect class="wm-joint" x="1174" y="176" width="8" height="8" />
+      </svg>
+
+      <svg
+        class="footer-wordmark-mobile lg:hidden"
+        data-wordmark
+        data-ink-radius="171"
+        viewBox="0 0 1076 624"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="wm-ink-warp-m" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="11" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" result="warped" />
+            <feGaussianBlur in="warped" stdDeviation="4" result="soft" />
+            <feComponentTransfer in="soft">
+              <feFuncA type="linear" slope="3.4" intercept="-0.95" />
+            </feComponentTransfer>
+          </filter>
+          <mask id="wm-ink-mask-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1076" height="624">
+            <g filter="url(#wm-ink-warp-m)">
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" />
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" opacity="0.85" />
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" opacity="0.7" />
+            </g>
+          </mask>
+        </defs>
+
+        <!-- rulers sit below the glyph layer, so no rule can cut a letter -->
+        <g class="wm-rulers">
+          <line class="wm-datum" x1="0" y1="30" x2="1076" y2="30" />
+          <line class="wm-datum" x1="0" y1="294" x2="1076" y2="294" />
+          <line class="wm-datum" x1="0" y1="330" x2="1076" y2="330" />
+          <line class="wm-datum" x1="0" y1="594" x2="1076" y2="594" />
+          <g class="wm-tick" data-edge="top"><line x1="10" y1="0" x2="10" y2="11" /><line x1="58" y1="0" x2="58" y2="5" /><line x1="106" y1="0" x2="106" y2="5" /><line x1="154" y1="0" x2="154" y2="5" /><line x1="202" y1="0" x2="202" y2="5" /><line x1="250" y1="0" x2="250" y2="11" /><line x1="298" y1="0" x2="298" y2="5" /><line x1="346" y1="0" x2="346" y2="5" /><line x1="394" y1="0" x2="394" y2="5" /><line x1="442" y1="0" x2="442" y2="5" /><line x1="490" y1="0" x2="490" y2="11" /><line x1="538" y1="0" x2="538" y2="5" /><line x1="586" y1="0" x2="586" y2="5" /><line x1="634" y1="0" x2="634" y2="5" /><line x1="682" y1="0" x2="682" y2="5" /><line x1="730" y1="0" x2="730" y2="11" /><line x1="778" y1="0" x2="778" y2="5" /><line x1="826" y1="0" x2="826" y2="5" /><line x1="874" y1="0" x2="874" y2="5" /><line x1="922" y1="0" x2="922" y2="5" /><line x1="970" y1="0" x2="970" y2="11" /><line x1="1018" y1="0" x2="1018" y2="5" /><line x1="1066" y1="0" x2="1066" y2="5" /></g>
+          <g class="wm-tick" data-edge="bottom"><line x1="10" y1="624" x2="10" y2="613" /><line x1="58" y1="624" x2="58" y2="619" /><line x1="106" y1="624" x2="106" y2="619" /><line x1="154" y1="624" x2="154" y2="619" /><line x1="202" y1="624" x2="202" y2="619" /><line x1="250" y1="624" x2="250" y2="613" /><line x1="298" y1="624" x2="298" y2="619" /><line x1="346" y1="624" x2="346" y2="619" /><line x1="394" y1="624" x2="394" y2="619" /><line x1="442" y1="624" x2="442" y2="619" /><line x1="490" y1="624" x2="490" y2="613" /><line x1="538" y1="624" x2="538" y2="619" /><line x1="586" y1="624" x2="586" y2="619" /><line x1="634" y1="624" x2="634" y2="619" /><line x1="682" y1="624" x2="682" y2="619" /><line x1="730" y1="624" x2="730" y2="613" /><line x1="778" y1="624" x2="778" y2="619" /><line x1="826" y1="624" x2="826" y2="619" /><line x1="874" y1="624" x2="874" y2="619" /><line x1="922" y1="624" x2="922" y2="619" /><line x1="970" y1="624" x2="970" y2="613" /><line x1="1018" y1="624" x2="1018" y2="619" /><line x1="1066" y1="624" x2="1066" y2="619" /></g>
+          <g class="wm-cross"><line x1="10" y1="16" x2="22" y2="16" /><line x1="16" y1="10" x2="16" y2="22" /></g>
+          <g class="wm-cross"><line x1="1054" y1="16" x2="1066" y2="16" /><line x1="1060" y1="10" x2="1060" y2="22" /></g>
+          <g class="wm-cross"><line x1="10" y1="608" x2="22" y2="608" /><line x1="16" y1="602" x2="16" y2="614" /></g>
+          <g class="wm-cross"><line x1="1054" y1="608" x2="1066" y2="608" /><line x1="1060" y1="602" x2="1060" y2="614" /></g>
+        </g>
+
+        <!-- glyph geometry: closed block contours, hairline stroke -->
+        <g class="wm-outline">
+          <use href="#wm-J" x="218" y="72" />
+          <use href="#wm-O" x="350" y="72" />
+          <use href="#wm-H" x="534" y="72" />
+          <use href="#wm-N" x="708" y="72" />
+          <use href="#wm-E" x="28" y="372" />
+          <use href="#wm-B" x="182" y="372" />
+          <use href="#wm-E" x="356" y="372" />
+          <use href="#wm-A" x="510" y="372" />
+          <use href="#wm-G" x="718" y="372" />
+          <use href="#wm-U" x="902" y="372" />
+        </g>
+
+        <g class="wm-extension">
+          <line x1="218" y1="30" x2="218" y2="62" /><line x1="218" y1="262" x2="218" y2="294" />
+          <line x1="322" y1="30" x2="322" y2="62" /><line x1="322" y1="262" x2="322" y2="294" />
+          <line x1="350" y1="30" x2="350" y2="62" /><line x1="350" y1="262" x2="350" y2="294" />
+          <line x1="506" y1="30" x2="506" y2="62" /><line x1="506" y1="262" x2="506" y2="294" />
+          <line x1="534" y1="30" x2="534" y2="62" /><line x1="534" y1="262" x2="534" y2="294" />
+          <line x1="680" y1="30" x2="680" y2="62" /><line x1="680" y1="262" x2="680" y2="294" />
+          <line x1="708" y1="30" x2="708" y2="62" /><line x1="708" y1="262" x2="708" y2="294" />
+          <line x1="858" y1="30" x2="858" y2="62" /><line x1="858" y1="262" x2="858" y2="294" />
+          <line x1="28" y1="330" x2="28" y2="362" /><line x1="28" y1="562" x2="28" y2="594" />
+          <line x1="154" y1="330" x2="154" y2="362" /><line x1="154" y1="562" x2="154" y2="594" />
+          <line x1="182" y1="330" x2="182" y2="362" /><line x1="182" y1="562" x2="182" y2="594" />
+          <line x1="328" y1="330" x2="328" y2="362" /><line x1="328" y1="562" x2="328" y2="594" />
+          <line x1="356" y1="330" x2="356" y2="362" /><line x1="356" y1="562" x2="356" y2="594" />
+          <line x1="482" y1="330" x2="482" y2="362" /><line x1="482" y1="562" x2="482" y2="594" />
+          <line x1="510" y1="330" x2="510" y2="362" /><line x1="510" y1="562" x2="510" y2="594" />
+          <line x1="690" y1="330" x2="690" y2="362" /><line x1="690" y1="562" x2="690" y2="594" />
+          <line x1="718" y1="330" x2="718" y2="362" /><line x1="718" y1="562" x2="718" y2="594" />
+          <line x1="874" y1="330" x2="874" y2="362" /><line x1="874" y1="562" x2="874" y2="594" />
+          <line x1="902" y1="330" x2="902" y2="362" /><line x1="902" y1="562" x2="902" y2="594" />
+          <line x1="1048" y1="330" x2="1048" y2="362" /><line x1="1048" y1="562" x2="1048" y2="594" />
+        </g>
+
+        <!-- hover fill: the same geometry, filled, revealed through the ink mask -->
+        <g class="wm-fill" mask="url(#wm-ink-mask-m)">
+          <use href="#wm-J" x="218" y="72" />
+          <use href="#wm-O" x="350" y="72" />
+          <use href="#wm-H" x="534" y="72" />
+          <use href="#wm-N" x="708" y="72" />
+          <use href="#wm-E" x="28" y="372" />
+          <use href="#wm-B" x="182" y="372" />
+          <use href="#wm-E" x="356" y="372" />
+          <use href="#wm-A" x="510" y="372" />
+          <use href="#wm-G" x="718" y="372" />
+          <use href="#wm-U" x="902" y="372" />
+        </g>
+
+        <rect class="wm-joint" x="810" y="140" width="8" height="8" />
+        <rect class="wm-joint" x="390" y="248" width="8" height="8" />
+        <rect class="wm-joint" x="794" y="440" width="8" height="8" />
+        <rect class="wm-joint" x="446" y="476" width="8" height="8" />
+      </svg>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/motion.js"></script>
+</body>
+</html>

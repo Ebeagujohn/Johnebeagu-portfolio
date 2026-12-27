@@ -1,0 +1,1458 @@
+@import "tailwindcss";
+
+/* Self-hosted (not Google's CDN) so there is no third-party connection delay,
+   and font-display: block + <link rel="preload"> in every page's <head> keep
+   the fallback face from ever being painted before the real one is ready. */
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/nunito.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Sour Gummy";
+  src: url("/fonts/sour-gummy.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Revalia";
+  src: url("/fonts/revalia.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@theme {
+  --color-paper: #f7f4ec;
+  --color-paper-subtle: #efeadd;
+  --color-ink: #1e1c18;
+  --color-ink-muted: #5b5a4e;
+  --color-rule: #dcd5c4;
+  --color-signal: #a8471f;
+  --color-signal-strong: #7e3313;
+
+  /* Card "lift": a resting shadow plus a deeper one on hover, so bento cards
+     read as objects sitting above the page rather than flat tiles. Values
+     differ per theme below — a light ground needs a soft dark shadow, a dark
+     ground needs a much deeper/blacker one to register at all. */
+  --shadow-card: 0 1px 2px rgba(30, 28, 24, 0.06), 0 12px 24px -14px rgba(30, 28, 24, 0.16);
+  --shadow-card-hover: 0 2px 4px rgba(30, 28, 24, 0.08), 0 24px 40px -16px rgba(30, 28, 24, 0.26);
+
+  /* Rounded / warm: the body workhorse, keeps a playful tone without the reading fatigue of a display face. */
+  --font-sans: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Unchanged: reserved for genuinely technical/code-like text (hostnames, tech tags, step numbers). */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  /* Art deco: the display face for the name/brand heading. */
+  --font-heading: "Revalia", var(--font-sans);
+  /* Playful: small eyebrow/label accents. */
+  --font-playful: "Sour Gummy", var(--font-sans);
+}
+
+/* Theme variants: swap the semantic tokens above by referencing Tailwind's own
+   generated palette variables (--color-slate-*, --color-stone-*, --color-amber-*)
+   instead of hand-picked hex, so the palette stays inside Tailwind's scale.
+   Dark ~= slate family, Umber ~= stone/amber family. Applied to <html> via
+   data-theme, set by an inline head script before first paint (see each page's
+   head) so there is never a flash of the wrong theme. */
+:root[data-theme="dark"] {
+  --color-paper: var(--color-slate-900);
+  --color-paper-subtle: var(--color-slate-800);
+  --color-ink: var(--color-slate-100);
+  --color-ink-muted: var(--color-slate-400);
+  --color-rule: var(--color-slate-700);
+  --color-signal: var(--color-amber-400);
+  --color-signal-strong: var(--color-amber-300);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 24px -14px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.55), 0 28px 48px -18px rgba(0, 0, 0, 0.75);
+}
+
+:root[data-theme="umber"] {
+  --color-paper: var(--color-stone-900);
+  --color-paper-subtle: var(--color-stone-800);
+  --color-ink: var(--color-stone-100);
+  --color-ink-muted: var(--color-stone-400);
+  --color-rule: var(--color-stone-700);
+  --color-signal: var(--color-amber-400);
+  --color-signal-strong: var(--color-amber-300);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 24px -14px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.55), 0 28px 48px -18px rgba(0, 0, 0, 0.75);
+}
+
+/* Light is the site default (set as a static data-theme attribute in each
+   page's <html> tag). Light becomes an explicit, named variant rather than
+   "attribute absent", so all three themes are symmetric overrides of the
+   same token set. */
+:root[data-theme="light"] {
+  --color-paper: #f7f4ec;
+  --color-paper-subtle: #efeadd;
+  --color-ink: #1e1c18;
+  --color-ink-muted: #5b5a4e;
+  --color-rule: #dcd5c4;
+  --color-signal: #a8471f;
+  --color-signal-strong: #7e3313;
+  --shadow-card: 0 1px 2px rgba(30, 28, 24, 0.06), 0 12px 24px -14px rgba(30, 28, 24, 0.16);
+  --shadow-card-hover: 0 2px 4px rgba(30, 28, 24, 0.08), 0 24px 40px -16px rgba(30, 28, 24, 0.26);
+}
+
+@layer base {
+  html {
+    font-size: 112.5%;
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    position: relative;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Scalloped background texture, drawn from `--color-paper`/`--color-rule`
+     (tokens already used for the page background and hairlines/borders) so
+     it re-themes for free across all three color schemes — no separate
+     light/dark/umber assets. Lives on a `position: fixed` pseudo-element,
+     not `body`'s own background: a plain CSS `opacity` (the generator's own
+     recipe used one, on `body` itself, alongside a literal `#E5E5F7` fill)
+     would fade the whole page's text along with the pattern, and
+     `background-attachment: fixed` is silently ignored on iOS Safari and
+     repaints on every scroll frame elsewhere — a fixed pseudo-element behind
+     the content sidesteps both. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle farthest-side at 0% 50%, var(--color-paper) 23.5%, transparent 0),
+      radial-gradient(circle farthest-side at 0% 50%, var(--color-rule) 24%, transparent 0),
+      linear-gradient(var(--color-paper) 14%, transparent 0, transparent 85%, var(--color-paper) 0),
+      linear-gradient(150deg, var(--color-paper) 24%, var(--color-rule) 0 26%, transparent 0 74%, var(--color-rule) 0 76%, var(--color-paper) 0),
+      linear-gradient(30deg, var(--color-paper) 24%, var(--color-rule) 0 26%, transparent 0 74%, var(--color-rule) 0 76%, var(--color-paper) 0),
+      linear-gradient(90deg, var(--color-rule) 1.6%, var(--color-paper) 0 98.4%, var(--color-rule) 0);
+    background-size: 30px 45px;
+    background-position: 16px 23px, 14px 23px, 0 0, 0 0, 0 0, 0 0;
+    opacity: 0.8;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-paper);
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  main[id],
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Motion system: elements are visible by default (no-JS / reduced-motion safe).
+   Only hidden pre-animation when JS has run AND motion is not reduced. */
+@layer motion {
+  .js:not(.motion-reduced) [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    will-change: transform, opacity;
+  }
+
+  .js:not(.motion-reduced) [data-reveal-group] > * {
+    opacity: 0;
+    transform: translateY(24px);
+    will-change: transform, opacity;
+  }
+
+  .js:not(.motion-reduced) [data-hero] [data-hero-role],
+  .js:not(.motion-reduced) [data-hero] [data-hero-copy],
+  .js:not(.motion-reduced) [data-hero] [data-hero-actions] > *,
+  .js:not(.motion-reduced) [data-hero] [data-hero-media] {
+    opacity: 0;
+  }
+
+  .js:not(.motion-reduced) [data-hero] [data-hero-kicker] {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  /* /work hero: the two cards start fully off-canvas (left card off the
+     left edge, right card off the right edge) so they can run in via
+     initWorkHeroSlideIn()'s GSAP timeline. Set here too, not just in JS,
+     so there's no flash of the resting position before the script runs —
+     same reasoning as the kicker/media rules above. Homepage has no
+     .work-hero-card elements, so this is a no-op there. */
+  .js:not(.motion-reduced) [data-hero] .work-hero-card--copy {
+    transform: translateX(-120vw);
+  }
+
+  .js:not(.motion-reduced) [data-hero] .work-hero-card--signal {
+    transform: translateX(120vw);
+  }
+
+  .hero-role-cursor {
+    display: none;
+  }
+
+  .js:not(.motion-reduced) .hero-role-cursor {
+    display: inline-block;
+    animation: hero-cursor-blink 0.9s step-end infinite;
+  }
+
+  @keyframes hero-cursor-blink {
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: var(--color-ink);
+    transform: scaleY(0);
+    transform-origin: top;
+    pointer-events: none;
+  }
+
+  .motion-reduced .page-transition {
+    display: none;
+  }
+
+  /* Splash: shown once per browser session on the homepage only. Default is
+     hidden (no-JS and reduced-motion visitors go straight to the page — same
+     progressive-enhancement pattern as .page-transition above); JS reveals it
+     only for a first visit this session, then motion.js removes it and sets
+     sessionStorage so it never replays on internal navigation back to "/". */
+  .splash-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: var(--color-paper);
+  }
+
+  .js:not(.motion-reduced):not(.splash-seen) .splash-screen {
+    display: flex;
+  }
+
+  .splash-active {
+    overflow: hidden;
+  }
+
+  .splash-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .splash-particle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--color-signal);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .splash-logo {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: scale(0);
+    will-change: transform, opacity;
+  }
+
+  .scroll-progress {
+    display: none;
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 100%;
+    background-color: var(--color-signal);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .js:not(.motion-reduced) .scroll-progress {
+    display: block;
+  }
+
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border-radius: 999px;
+    background-color: var(--color-signal);
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: normal;
+    opacity: 0;
+  }
+
+  .cursor-dot--label {
+    padding-inline: 12px;
+  }
+
+  .js:not(.motion-reduced) .cursor-dot {
+    display: flex;
+  }
+
+  @media (pointer: coarse) {
+    .cursor-dot {
+      display: none !important;
+    }
+  }
+
+  /* Default: plain readable stacked list — safe with no JS and with reduced motion. */
+  .pin-steps [data-step] {
+    margin-block: 1.5rem;
+  }
+
+  .js:not(.motion-reduced) .pin-steps {
+    display: grid;
+    min-height: 55vh;
+  }
+
+  .js:not(.motion-reduced) .pin-steps [data-step] {
+    grid-area: 1 / 1;
+    align-self: center;
+    margin-block: 0;
+  }
+
+  .js:not(.motion-reduced) .pin-steps [data-step]:not(:first-child) {
+    opacity: 0;
+  }
+
+  /* Farhan Core (About graphic): pre-entrance hidden state only. The resting
+     values these override live unconditionally in @layer components, so
+     no-JS and reduced-motion visitors get the complete, correct drawing with
+     nothing to skip -- exactly the same contract as [data-reveal] above and
+     the Connection Schematic's .sc-* rest state. */
+  /* Scale-in is written to the transform attribute by hand in JS (see
+     buildFarhanCoreEntrance) rather than via a CSS transform, so this only
+     needs to hide opacity -- letting CSS also drive the scale would fight
+     the attribute writes once the timeline starts. */
+  .js:not(.motion-reduced) [data-farhan-core-svg] .fc-hub {
+    opacity: 0;
+  }
+
+  .js:not(.motion-reduced) [data-farhan-core-svg] .fc-path {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  .js:not(.motion-reduced) [data-farhan-core-svg] .fc-dot {
+    opacity: 0;
+  }
+
+  .js:not(.motion-reduced) [data-farhan-core-svg] .fc-label,
+  .js:not(.motion-reduced) [data-farhan-core-svg] .fc-hub-caption,
+  .js:not(.motion-reduced) [data-farhan-core-svg] .fc-frag-label {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  .js:not(.motion-reduced) [data-farhan-core-svg] .fc-cross,
+  .js:not(.motion-reduced) [data-farhan-core-svg] .fc-ticks,
+  .js:not(.motion-reduced) [data-farhan-core-svg] .fc-ring,
+  .js:not(.motion-reduced) [data-farhan-core-svg] .fc-radial,
+  .js:not(.motion-reduced) [data-farhan-core-svg] .fc-radial-tick {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+  }
+
+  .measure {
+    max-width: 62ch;
+  }
+
+  .kicker {
+    @apply font-playful text-xs uppercase tracking-wider text-ink-muted;
+  }
+
+  .h-display {
+    @apply font-heading text-3xl font-normal leading-[1.15] tracking-tight text-ink sm:text-5xl lg:text-6xl;
+  }
+
+  .h-section {
+    @apply text-2xl font-semibold tracking-tight text-ink sm:text-3xl;
+  }
+
+  .caption {
+    @apply text-sm text-ink-muted;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:border focus:border-ink focus:bg-paper focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-lg border border-ink px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-paper;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center gap-2 rounded-lg border border-rule px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:border-ink hover:text-ink;
+  }
+
+  /* Hero's two CTAs: the primary action (WhatsApp) carries the solid accent
+     fill; the secondary one (View My Work) stays outlined so it doesn't
+     compete with it. */
+  .btn-signal {
+    @apply inline-flex items-center gap-2 rounded-lg bg-signal px-4 py-2 text-sm font-medium text-paper transition-colors;
+  }
+
+  .btn-signal:hover {
+    background-color: var(--color-signal-strong);
+  }
+
+  /* Hero owns the first viewport on its own: without an explicit floor, the
+     rewritten (shorter) hero content plus a tall desktop screen let the next
+     section's heading peek into the same viewport as the hero, undercutting
+     the "hero is its own beat" pacing. `100vh` first as a fallback, `100svh`
+     after so supporting browsers use the address-bar-safe small viewport
+     height instead. Header height isn't subtracted on purpose: the header
+     sits in normal flow above this, so hero + header together already
+     exceed one viewport, which is what keeps the next section below the
+     fold regardless of exact header height. */
+  .hero-section {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .hero-greeting {
+    @apply block font-playful text-xl text-ink-muted sm:text-2xl lg:text-3xl;
+  }
+
+  .hero-role {
+    @apply mb-5 flex items-baseline font-mono text-lg text-signal sm:text-xl lg:text-2xl;
+    min-height: 1.6em;
+  }
+
+  .hero-role-cursor {
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    background: currentColor;
+  }
+
+  /* Hero portrait: the approved hand-engraved illustration sits directly on
+     the page -- no card, border, fill or shadow -- so the site's own
+     scalloped background pattern reads straight through its transparency.
+     Width rides a clamp() rather than fixed breakpoint jumps, scaling from a
+     modest mobile size up to the ~400-480px editorial target on sufficiently
+     wide desktop screens, and backs off again at the lg floor (1024px) so
+     the name heading keeps its room right where the two-column layout
+     starts. */
+  .hero-portrait {
+    @apply mx-auto;
+    width: clamp(13rem, 58vw, 16rem);
+  }
+
+  @media (min-width: 640px) {
+    .hero-portrait {
+      width: clamp(15rem, 42vw, 19rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-portrait {
+      @apply mx-0;
+      width: clamp(18rem, 30vw, 30rem);
+    }
+  }
+
+  .hero-portrait picture,
+  .hero-portrait img {
+    @apply block h-auto w-full;
+  }
+
+  /* Dark and umber: the engraving's black crosshatch (hair, beard, shirt) is
+     nearly isoluminant with the near-black page, so it loses its silhouette.
+     A hairline edge plus a soft, wide falloff -- both drawn from existing
+     muted/rule tokens at low opacity and following the art's own alpha
+     shape via drop-shadow -- lift it off the page without a halo or a
+     visible panel behind it. */
+  :root[data-theme="dark"] .hero-portrait img,
+  :root[data-theme="umber"] .hero-portrait img {
+    filter:
+      drop-shadow(0 0 1px color-mix(in srgb, var(--color-ink-muted) 65%, transparent))
+      drop-shadow(0 0 14px color-mix(in srgb, var(--color-rule) 45%, transparent));
+  }
+
+  /* /work page hero: two gradient cards split the width — left keeps the
+     kicker/heading/copy/jump-nav, right is a pure visual beat (the rocket
+     stands for shipped work). Both gradients stay inside the site's own
+     paper/signal tokens (no new hex), so they still re-theme for free. */
+  .work-hero-grid {
+    @apply grid gap-6 lg:grid-cols-2;
+  }
+
+  .work-hero-card {
+    @apply rounded-2xl border border-rule p-8 lg:p-10;
+    box-shadow: var(--shadow-card);
+  }
+
+  .work-hero-card--copy {
+    background: linear-gradient(155deg, var(--color-paper), var(--color-paper-subtle));
+  }
+
+  .work-hero-card--signal {
+    @apply flex min-h-64 items-center justify-center lg:min-h-0;
+    background: linear-gradient(155deg, var(--color-signal), var(--color-signal-strong));
+  }
+
+  .work-hero-rocket {
+    @apply h-28 w-28 sm:h-32 sm:w-32 lg:h-40 lg:w-40;
+    color: var(--color-paper);
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.25));
+  }
+
+  /* /work hero jump-nav: three CTAs to three sections, given three distinct
+     accent weights (solid -> outline -> ghost) instead of one repeated
+     style, so the trio reads as a deliberate set rather than clones. The
+     tapering weight mirrors the sections' own order: bespoke custom-domain
+     client work (boldest), the curated C23 campaign (mid), then the
+     broader subdomain breadth (quietest at rest, still signals on hover).
+     All three colors are the site's existing signal/paper/ink/rule tokens —
+     nothing new. border-2 is shared by all three (transparent on solid) so
+     the pills stay the same size regardless of variant. */
+  .work-cta {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-5 py-2 text-sm font-medium transition-colors;
+  }
+
+  .work-cta--solid {
+    @apply border-transparent bg-signal text-paper;
+  }
+
+  .work-cta--solid:hover {
+    background-color: var(--color-signal-strong);
+  }
+
+  .work-cta--outline {
+    @apply border-signal text-signal;
+  }
+
+  .work-cta--outline:hover {
+    @apply bg-signal text-paper;
+  }
+
+  .work-cta--ghost {
+    @apply border-rule text-ink-muted;
+  }
+
+  .work-cta--ghost:hover {
+    @apply border-signal text-signal;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-rule px-2.5 py-1 font-mono text-xs text-ink-muted;
+  }
+
+  .tag-icon {
+    @apply h-3.5 w-3.5 flex-shrink-0;
+  }
+
+  .tag--signal {
+    @apply border-signal text-signal;
+  }
+
+  .evidence-frame {
+    @apply overflow-hidden rounded-xl border border-rule bg-paper-subtle;
+  }
+
+  /* Bento cards: lifted off the page at rest, lift further on hover/focus.
+     Span/order are set per-card with Tailwind grid utilities in markup;
+     this class only owns the "object sitting above the page" look. */
+  .bento-grid {
+    @apply grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6;
+  }
+
+  .bento-card {
+    @apply flex h-full flex-col gap-3 rounded-2xl border border-rule bg-paper-subtle p-6 lg:p-7;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, border-color 0.25s ease-out;
+  }
+
+  /* !important is load-bearing here, not stylistic: this element is also the
+     `[data-reveal-group] > *` GSAP scroll-reveal target, which leaves an
+     inline `transform` on it after the entrance tween completes. A normal
+     stylesheet rule can never outrank that inline style, so the hover lift
+     needs !important to win the cascade against it. */
+  .bento-card:hover,
+  .bento-card:focus-within {
+    transform: translateY(-6px) !important;
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-signal);
+  }
+
+  .motion-reduced .bento-card {
+    transition: none;
+  }
+
+  .bento-card--media {
+    @apply gap-0 overflow-hidden p-0;
+  }
+
+  .bento-card--media img {
+    @apply block aspect-[16/10] w-full object-cover;
+  }
+
+  .bento-card--media .bento-card-body {
+    @apply flex flex-col gap-3 p-6 lg:p-7;
+  }
+
+  .rule-top {
+    @apply border-t border-rule;
+  }
+
+  .site-header {
+    @apply sticky top-0 z-40 border-b border-transparent bg-paper/80 backdrop-blur-sm transition-colors duration-300;
+  }
+
+  .site-header.is-scrolled {
+    @apply border-rule bg-paper-subtle shadow-sm;
+  }
+
+  .theme-toggle {
+    @apply hidden items-center gap-2 rounded-lg border border-rule px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-ink hover:text-ink;
+  }
+
+  .js .theme-toggle {
+    @apply inline-flex;
+  }
+
+  /* Hamburger nav: a native <details>/<summary> disclosure, so the menu opens
+     and closes with zero JS (motion.js only adds close-on-link-click and
+     close-on-outside-click as an enhancement). Visible below lg; the
+     horizontal nav (.nav-desktop) takes over at lg and up. */
+  .nav-toggle {
+    @apply inline-flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-lg border border-rule lg:hidden;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .nav-toggle::marker,
+  .nav-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    width: 16px;
+    height: 2px;
+    background-color: var(--color-ink-muted);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .nav-mobile[open] > .nav-toggle .nav-toggle-bar:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .nav-mobile[open] > .nav-toggle .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-mobile[open] > .nav-toggle .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .nav-drawer {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    border-bottom: 1px solid var(--color-rule);
+    background-color: var(--color-paper);
+    padding: 0.5rem 1.5rem 1.25rem;
+  }
+
+  .nav-drawer-link {
+    @apply block rounded-lg px-2 py-2.5 text-base text-ink-muted hover:bg-paper-subtle hover:text-ink;
+  }
+
+  /* Label text is pure CSS, keyed off the same data-theme attribute the
+     inline head script sets before paint, so it is always correct on first
+     render with no JS-driven text sync (and thus nothing to flicker). */
+  [data-theme-toggle-label]::before {
+    content: "Light";
+  }
+
+  :root[data-theme="dark"] [data-theme-toggle-label]::before {
+    content: "Dark";
+  }
+
+  :root[data-theme="umber"] [data-theme-toggle-label]::before {
+    content: "Umber";
+  }
+
+  /* Theme icons: same pure-CSS, keyed-off-data-theme pattern as the label
+     above — all three icons are always in the DOM, only the matching one
+     is shown, so there is nothing for JS to sync and nothing to flicker. */
+  .theme-icon {
+    display: none;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  :root[data-theme="light"] [data-theme-icon="light"],
+  :root[data-theme="dark"] [data-theme-icon="dark"],
+  :root[data-theme="umber"] [data-theme-icon="umber"] {
+    display: block;
+  }
+
+  /* ============================================================
+     Contact: full-viewport composition + Connection Schematic
+     ============================================================ */
+
+  /* Below md this is a plain flow section (same py rhythm as every other
+     section). From md up it becomes a viewport-scale moment like .hero-section,
+     with the two-column grid centered in the free space above a bottom-pinned
+     info rail -- margin-block:auto on .contact-main does both jobs at once
+     (center it, and push the rail to the section's end) with no extra wrapper. */
+  .contact-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .contact-hero {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-block: 5rem 2.5rem;
+    }
+
+    .contact-main {
+      margin-block: auto;
+    }
+  }
+
+  .contact-main {
+    padding-block: 4rem 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .contact-main {
+      padding-block: 0;
+    }
+  }
+
+  /* Local wash over the sitewide hex pattern (drawn on body::before, fixed
+     and shared by the whole page) so it stays legible behind the headline
+     without touching that global layer or any other section. Heaviest over
+     the copy column, easing off toward the schematic so the pattern still
+     shows through there -- texture behind the diagram, not behind the type.
+     Two gradients layered the same way body::before already does: one for
+     the vertical seam against the rules above/below, one for the horizontal
+     wash. color-mix keeps every stop on the theme's own --color-paper, so it
+     re-themes for free. */
+  .contact-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to bottom, var(--color-paper) 0%, transparent 12%, transparent 88%, var(--color-paper) 100%),
+      linear-gradient(
+        115deg,
+        var(--color-paper) 0%,
+        color-mix(in srgb, var(--color-paper) 85%, transparent) 30%,
+        color-mix(in srgb, var(--color-paper) 30%, transparent) 56%,
+        transparent 76%
+      );
+  }
+
+  .contact-main,
+  .contact-rail {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 3rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-grid {
+      gap: 4rem;
+    }
+  }
+
+  /* Second (and only other) place Revalia appears at display scale -- the
+     hero opens with it on the name, Contact closes the page's content with
+     it on the invitation to reach out. Capped at the same lg:text-6xl
+     ceiling as .h-display so the hero's name stays the single largest thing
+     on the page; this is "substantially larger," not "biggest." */
+  .h-contact {
+    @apply font-heading text-4xl font-normal leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl;
+  }
+
+  .btn-signal-lg {
+    @apply inline-flex items-center gap-2.5 rounded-lg bg-signal px-6 py-3.5 text-base font-semibold text-paper transition-colors sm:text-lg;
+  }
+
+  .btn-signal:hover,
+  .btn-signal-lg:hover {
+    background-color: var(--color-signal-strong);
+  }
+
+  .contact-schematic {
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 768px) {
+    .contact-schematic {
+      max-width: none;
+      margin-inline: 0;
+    }
+  }
+
+  .contact-schematic svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .contact-rail {
+    padding-block: 0 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .contact-rail {
+      padding-block: 2rem 0;
+    }
+  }
+
+  /* Connection Schematic: same construction-line vocabulary as the footer
+     wordmark (identical stroke widths and resting opacities on .sc-cross /
+     .sc-ticks / hub outline as .wm-cross / .wm-tick / .wm-outline) so the two
+     technical drawings read as one family. Resting attribute values here are
+     already the complete drawing -- prefers-reduced-motion and no-JS both
+     render this exact state, nothing hidden waiting on script. */
+  .sc-cross {
+    stroke: var(--color-signal);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.55;
+  }
+
+  .sc-ticks line {
+    stroke: var(--color-ink);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.25;
+  }
+
+  .sc-path {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.22;
+  }
+
+  /* The one straight, unbent connection -- WhatsApp is the established
+     preferred channel sitewide, so its line is the schematic's strongest
+     even at rest, before any interaction adds to it. */
+  .sc-path--primary {
+    stroke: var(--color-signal);
+    opacity: 0.4;
+  }
+
+  .sc-path--minor {
+    opacity: 0.16;
+  }
+
+  .sc-hub rect {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.55;
+  }
+
+  .sc-hub text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--color-ink);
+    opacity: 0.6;
+  }
+
+  .sc-hit {
+    fill: transparent;
+    pointer-events: all;
+  }
+
+  .js .sc-hit {
+    cursor: pointer;
+  }
+
+  .sc-dot {
+    fill: var(--color-signal);
+    opacity: 0.75;
+  }
+
+  .sc-dot--primary {
+    opacity: 0.95;
+  }
+
+  .sc-dot--minor {
+    opacity: 0.55;
+  }
+
+  .sc-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    fill: var(--color-ink-muted);
+    opacity: 0.85;
+  }
+
+  .sc-label--minor {
+    font-size: 11px;
+    opacity: 0.6;
+  }
+
+  .sc-pulse {
+    fill: var(--color-signal);
+    opacity: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .sc-label {
+      font-size: 14px;
+    }
+  }
+
+  /* ============================================================
+     FAQ: technical accordion
+     ============================================================ */
+
+  /* Native <details>/<summary> -- same zero-JS-required disclosure already
+     used for .nav-mobile, so full keyboard support and correct semantics
+     (summary carries an implicit, AT-exposed disclosure role) come from the
+     platform rather than a hand-built aria-expanded state machine. motion.js
+     only layers a height/opacity reveal on top, exactly like the nav drawer. */
+  .faq-item {
+    border-top: 1px solid color-mix(in srgb, var(--color-rule) 70%, transparent);
+  }
+
+  .faq-item:last-child {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 70%, transparent);
+  }
+
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.125rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-q span:first-child {
+    @apply text-lg font-semibold tracking-tight text-ink sm:text-xl;
+    transition: color 0.2s ease;
+  }
+
+  .faq-q:hover span:first-child,
+  .faq-q:focus-visible span:first-child {
+    color: var(--color-signal);
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Plus, drawn as two lines: the vertical one rotates flat into the
+     horizontal to become a minus, so open/closed is one continuous turn
+     rather than a swapped icon. */
+  .faq-icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  .faq-icon::before,
+  .faq-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    background-color: var(--color-ink);
+    transition: background-color 0.2s ease;
+  }
+
+  .faq-icon::before {
+    width: 16px;
+    height: 1.5px;
+  }
+
+  .faq-icon::after {
+    width: 1.5px;
+    height: 16px;
+    transition: transform 0.3s ease, background-color 0.2s ease;
+  }
+
+  .faq-q:hover .faq-icon::before,
+  .faq-q:hover .faq-icon::after,
+  .faq-q:focus-visible .faq-icon::before,
+  .faq-q:focus-visible .faq-icon::after {
+    background-color: var(--color-signal);
+  }
+
+  .faq-item[open] .faq-icon::after {
+    transform: rotate(90deg);
+  }
+
+  .js .faq-item[open] .faq-icon::after {
+    transition: transform 0.3s ease, background-color 0.2s ease;
+  }
+
+  .faq-item[open] .faq-icon::before,
+  .faq-item[open] .faq-icon::after {
+    background-color: var(--color-signal);
+  }
+
+  .faq-a {
+    padding-bottom: 1.125rem;
+    overflow: hidden;
+  }
+
+  /* No-JS / reduced-motion fallback: <details> toggles instantly and this
+     rule never runs, so content is simply present with no animation to skip. */
+
+  /* ============================================================
+     Footer: dissolve transition + monumental technical wordmark
+     ============================================================ */
+
+  .site-footer {
+    position: relative;
+    background-color: var(--color-paper-subtle);
+    overflow: hidden;
+  }
+
+  /* Sits directly above the footer's own box (bottom:100%), overlapping the
+     tail end of whatever section precedes it. backdrop-filter + a mask that
+     fades from transparent (top) to opaque (bottom) means the blur strength
+     itself ramps up toward the footer boundary — content stays sharp higher
+     up the page and only diffuses right where it meets the footer. Nothing
+     inside the footer itself is touched (this element occupies only the
+     negative space above the footer's top edge), and no filter is ever
+     applied to the page's real content containers. */
+  .footer-dissolve {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: min(28vh, 260px);
+    pointer-events: none;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 100%);
+  }
+
+  .footer-dissolve::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent, var(--color-paper-subtle));
+  }
+
+  /* The wordmark is the one interactive hit area in the footer. Every layer
+     inside it is decorative and must not intercept the pointer, or the ink
+     mask would start stealing the events that drive it the moment it paints.
+     Listeners go on the <svg> once — never on individual letters. */
+  .footer-wordmark {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+    --wm-hairline: clamp(1px, 0.1vw, 1.6px);
+  }
+
+  /* Height comes from the viewBox aspect, not a viewport unit: the glyphs are
+     a designed type system now, so preserveAspectRatio stays at its default
+     and nothing is stretched. Desktop is 8:1, mobile ~2:1. */
+  .footer-wordmark svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: auto;
+    touch-action: pan-y;
+  }
+
+  .wm-rulers,
+  .wm-outline,
+  .wm-extension,
+  .wm-fill,
+  .wm-joint {
+    pointer-events: none;
+  }
+
+  /* Resting state: the block contour drawn as a hairline. The stroke is thin;
+     the glyph shape it traces is not. */
+  .wm-outline {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: var(--wm-hairline);
+    stroke-linejoin: miter;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.5;
+  }
+
+  /* Hover state: the exact same geometry, filled solid, revealed only where
+     the ink mask uncovers it. evenodd is what punches the counters through. */
+  .wm-fill {
+    fill: var(--color-ink);
+    fill-rule: evenodd;
+    stroke: none;
+  }
+
+  .wm-datum {
+    stroke: var(--color-signal);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.4;
+  }
+
+  .wm-tick {
+    stroke: var(--color-ink);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.28;
+  }
+
+  .wm-extension {
+    stroke: var(--color-ink);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.16;
+  }
+
+  .wm-cross {
+    stroke: var(--color-signal);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.6;
+  }
+
+  .wm-joint {
+    fill: var(--color-signal);
+    opacity: 0.7;
+  }
+
+  /* No-JS resting state is already correct: outline fully drawn, ink mask
+     collapsed to r=0. Script only ever animates away from this and back. */
+
+  /* ============================================================
+     About: editorial statement + Farhan Core system schematic
+     ============================================================ */
+
+  .about-section {
+    position: relative;
+    overflow-x: clip;
+  }
+
+  .about-top {
+    display: grid;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    .about-top {
+      grid-template-columns: 3fr 2fr;
+      gap: 4rem;
+    }
+  }
+
+  /* Deliberately not .h-section / .kicker: every other section on the page
+     announces itself with that eyebrow-plus-heading pair, so About takes a
+     different shape on purpose -- the statement itself is the section's
+     identity, not a labeled block. Nunito, not Revalia: Revalia is reserved
+     for the two display-scale headings (hero name, Contact's invitation) so
+     About reads as its own thing rather than a third repetition of either. */
+  .about-statement {
+    @apply text-3xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-5xl;
+  }
+
+  .fc-wrap {
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .fc-wrap {
+      max-width: none;
+      margin-inline: 0;
+    }
+  }
+
+  .fc-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .about-triptych {
+    display: grid;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-rule);
+    gap: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .about-triptych {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .about-col + .about-col {
+      border-left: 1px solid var(--color-rule);
+      padding-left: 2rem;
+    }
+  }
+
+  /* Small registration-mark crosshair in place of an eyebrow label -- ties
+     the triptych headers to the schematic's own construction-mark vocabulary
+     instead of reusing .kicker (Sour Gummy, playful) which every other
+     section's eyebrow already owns. */
+  .about-label {
+    position: relative;
+    margin-bottom: 0.85rem;
+    padding-left: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .about-label::before,
+  .about-label::after {
+    content: "";
+    position: absolute;
+    background-color: var(--color-signal);
+  }
+
+  .about-label::before {
+    left: 0;
+    top: 50%;
+    width: 8px;
+    height: 1px;
+    transform: translateY(-0.5px);
+  }
+
+  .about-label::after {
+    left: 3.5px;
+    top: calc(50% - 4px);
+    width: 1px;
+    height: 8px;
+  }
+
+  /* Farhan Core: a radial system map (curved routes, an orbit ring, a
+     measurement fragment) around a central FS core, sharing the resting
+     stroke/opacity vocabulary of the footer wordmark and Connection
+     Schematic without sharing their layout -- Contact's schematic is an
+     orthogonal routing bus, this is a curved, radial identity map. Each
+     animatable element carries its own resting value in data-rest so the
+     entrance timeline and the proximity ticker restore exactly this state
+     instead of duplicating magic numbers in JS. */
+  .fc-path {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.22;
+  }
+
+  .fc-path--primary {
+    stroke: var(--color-signal);
+    opacity: 0.42;
+  }
+
+  .fc-path--minor {
+    opacity: 0.14;
+  }
+
+  .fc-hub rect {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.6;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.6;
+  }
+
+  .fc-hub text {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    fill: var(--color-ink);
+    opacity: 0.78;
+  }
+
+  .fc-hub-caption {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+    fill: var(--color-ink-muted);
+    opacity: 0.4;
+  }
+
+  .fc-hit {
+    fill: transparent;
+    pointer-events: all;
+  }
+
+  .js .fc-hit {
+    cursor: pointer;
+  }
+
+  .fc-dot {
+    fill: var(--color-signal);
+    opacity: 0.8;
+  }
+
+  .fc-dot--primary {
+    opacity: 0.95;
+  }
+
+  .fc-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    fill: var(--color-ink-muted);
+    opacity: 0.8;
+  }
+
+  .fc-pulse {
+    fill: var(--color-signal);
+    opacity: 0;
+  }
+
+  .fc-cross {
+    stroke: var(--color-signal);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.55;
+  }
+
+  .fc-ticks line {
+    stroke: var(--color-ink);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.25;
+  }
+
+  .fc-ring {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1;
+    stroke-dasharray: 2 7;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.18;
+  }
+
+  .fc-radial,
+  .fc-radial-tick {
+    stroke: var(--color-ink);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.28;
+  }
+
+  .fc-frag-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    fill: var(--color-ink-muted);
+    opacity: 0.4;
+  }
+
+  @media (min-width: 1024px) {
+    .fc-label {
+      font-size: 13px;
+    }
+  }
+}

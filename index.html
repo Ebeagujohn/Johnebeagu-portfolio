@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f4ec" />
+
+  <script>
+    (function (html) {
+      html.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        html.classList.add('motion-reduced');
+      }
+      var theme = 'light';
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'dark' || stored === 'umber' || stored === 'light') {
+          theme = stored;
+          html.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+      var themeColors = { light: '#f7f4ec', dark: '#0f172b', umber: '#1c1917' };
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', themeColors[theme]);
+      try {
+        if (sessionStorage.getItem('splashSeen') === '1') {
+          html.classList.add('splash-seen');
+        }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+
+  <title>John Ebeagu | Full-Stack Developer</title>
+  <meta
+    name="description"
+    content="John Ebeagu is a Full-Stack Developer working with Python, Django, and React to build clean, reliable web applications."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="John Ebeagu | Full-Stack Developer" />
+  <meta property="og:description" content="Full-Stack Developer working with Python, Django, and React—building clean, reliable web applications with structured thinking." />
+  <meta property="og:image" content="/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/og-image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "John Ebeagu",
+    "sameAs": ["https://github.com/Ebeagujohn"],
+    "telephone": "+2348167608522",
+    "jobTitle": "Full-Stack Developer",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Nnamdi Azikiwe University, Awka" }
+  }
+  </script>
+
+  <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/revalia.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/sour-gummy.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div class="page-transition" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <div class="splash-screen" data-splash aria-hidden="true">
+    <div class="splash-particles" data-splash-particles></div>
+    <img src="/favicon.svg" alt="" width="96" height="96" class="splash-logo" data-splash-logo />
+  </div>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container-page flex flex-wrap items-center justify-between gap-4 py-4">
+      <a href="/" class="inline-flex items-center" aria-label="John Ebeagu">
+        <img src="/favicon.svg" alt="" width="40" height="40" class="h-10 w-10" />
+      </a>
+      <nav aria-label="Primary" class="hidden lg:block">
+        <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
+          <li><a href="#work" class="hover:text-ink">Work</a></li>
+          <li><a href="#experience" class="hover:text-ink">Experience</a></li>
+          <li><a href="#about" class="hover:text-ink">About</a></li>
+          <li><a href="#contact" class="hover:text-ink">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" data-theme-toggle class="theme-toggle" aria-label="Change color theme">
+          <svg data-theme-icon="light" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg data-theme-icon="dark" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg data-theme-icon="umber" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2c4 5 7 9.5 7 13a7 7 0 0 1-14 0c0-3.5 3-8 7-13z"></path>
+          </svg>
+          <span data-theme-toggle-label></span>
+        </button>
+        <details class="nav-mobile">
+          <summary class="nav-toggle" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+          </summary>
+          <nav aria-label="Primary (mobile)" class="nav-drawer">
+            <ul class="flex flex-col gap-1">
+              <li><a href="#work" class="nav-drawer-link">Work</a></li>
+              <li><a href="#experience" class="nav-drawer-link">Experience</a></li>
+              <li><a href="#about" class="nav-drawer-link">About</a></li>
+              <li><a href="#contact" class="nav-drawer-link">Contact</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero: name, rotating role, lead CTA -->
+    <section class="hero-section container-page py-24 lg:py-16" data-hero>
+      <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-14">
+        <div>
+          <h1 class="mb-3">
+            <span class="hero-greeting">Hi, I'm</span>
+            <span class="h-display block">JOHN EBEAGU</span>
+          </h1>
+            <p class="hero-role" data-hero-role>
+            <span data-role-text aria-hidden="true">Full-Stack Developer</span><span class="hero-role-cursor" aria-hidden="true"></span>
+            <span class="sr-only">Full-Stack Developer &middot; Philosophy Graduate &middot; AI Enthusiast</span>
+          </p>
+
+          <p class="measure mb-6 text-base text-ink-muted sm:text-lg lg:text-xl" data-hero-copy>
+            I'm a Full-Stack Developer working with Python, Django, and React—building clean,
+            reliable web applications while bringing a Philosophy graduate's structured thinking
+            to every problem.
+          </p>
+          <div class="flex flex-wrap gap-3" data-hero-actions>
+            <a href="/work/" class="btn">View My Work</a>
+            <a href="https://wa.me" class="btn-signal" target="_blank" rel="noopener noreferrer">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Let's Work Together
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-portrait" data-hero-media>
+          <img
+            src="public/assets/portrait/john-ebeagu.png"
+            alt="Portrait of John Ebeagu"
+            class="rounded-2xl object-cover"
+            width="819" height="1024" loading="eager" fetchpriority="high"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <!-- Selected Work -->
+    <section id="work" class="rule-top container-page py-16 lg:py-20">
+      <div class="mb-12" data-reveal>
+        <p class="kicker mb-2">Selected Work</p>
+        <h2 class="h-section">What I have been building.</h2>
+      </div>
+
+      <div class="bento-grid" data-reveal-group>
+        <article class="bento-card bento-card--media lg:col-span-7">
+          <a href="https://transportation-record-management-system.onrender.com/" class="block" data-cursor="Demo" target="_blank" rel="noopener noreferrer">
+            <img
+              src="public/assets/projects/trms-demo.webp.png"
+              alt="Transportation Record Management System review demo"
+              width="1600" height="1000" loading="lazy"
+            />
+          </a>
+          <div class="bento-card-body">
+            <h3 class="mb-1 text-xl font-semibold text-ink">Transportation Record Management System</h3>
+            <p class="caption mb-1">Client review demo (private repo) · fleet, trip &amp; billing operations</p>
+            <p class="measure text-ink-muted">
+              Tracks trucks, drivers, companies, daily trips, and payments for a transport company
+              in Kano, with role-based access, duplicate checks, automated tests, and Excel/PDF
+              reports.
+            </p>
+            <ul class="flex flex-wrap gap-2">
+              <li class="tag">Python</li>
+              <li class="tag">Django</li>
+              <li class="tag">RBAC</li>
+              <li class="tag">Excel / PDF Reports</li>
+            </ul>
+            <a href="https://transportation-record-management-system.onrender.com/" class="text-sm font-medium text-ink hover:text-signal" target="_blank" rel="noopener noreferrer">Open Render demo →</a>
+          </div>
+        </article>
+
+        <article class="bento-card bento-card--media lg:col-span-5">
+          <a href="https://vtu-web-app.vercel.app/" class="block" data-cursor="Visit" target="_blank" rel="noopener noreferrer">
+            <img
+              src="public/assets/projects/nohasub-vtu.webp.png"
+              alt="NOHASub VTU and digital utility services web app"
+              width="1600" height="1000" loading="lazy"
+            />
+          </a>
+          <div class="bento-card-body">
+            <h3 class="mb-1 text-xl font-semibold text-ink">VTU Web App (NOHASub)</h3>
+            <p class="caption mb-1">Backend engineering (APIs, auth, DB, deploy) · React frontend by Haraira Tukur</p>
+            <p class="measure text-ink-muted">
+              A VTU and digital utility services platform for buying airtime, data, and paying
+              utility bills online, backed by RESTful APIs and session/auth architecture.
+            </p>
+            <ul class="flex flex-wrap gap-2">
+              <li class="tag">Django</li>
+              <li class="tag">Django REST Framework</li>
+              <li class="tag">Python</li>
+              <li class="tag">React (partner)</li>
+            </ul>
+            <div class="flex flex-wrap gap-4">
+              <a href="https://vtu-web-app.vercel.app/" class="text-sm font-medium text-ink hover:text-signal" target="_blank" rel="noopener noreferrer">Live app →</a>
+              <a href="https://github.com/Ebeagujohn/vtu-web-app" class="text-sm font-medium text-ink hover:text-signal" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+<!-- Experience -->
+    <section id="experience" class="rule-top container-page py-16 lg:py-20">
+      <div class="mb-8" data-reveal>
+        <p class="kicker mb-3">Experience</p>
+        <h2 class="h-section">Full-Stack &amp; Backend Engineering</h2>
+        <p class="caption mt-3">Freelance Developer · Client &amp; Academic Systems</p>
+        <p class="caption mt-1">Fullstack Web Development Apprenticeship · HiiT Plc (Kano)</p>
+      </div>
+
+      <p class="measure mb-10 text-ink-muted" data-reveal>
+        Philosophy graduate from Nnamdi Azikiwe University turned full-stack developer. I focus
+        on requirements clarity, relational data integrity, and practical Django/DRF systems—paired
+        with frontend collaboration in React and reporting workflows.
+      </p>
+
+      <ol class="grid gap-x-8 gap-y-4 border-y border-rule py-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+        <li class="flex items-baseline gap-3 text-sm text-ink-muted"><span class="font-mono text-xs text-signal/70">01</span>Django &amp; DRF backend architecture</li>
+        <li class="flex items-baseline gap-3 text-sm text-ink-muted"><span class="font-mono text-xs text-signal/70">02</span>Database constraints &amp; integrity rules</li>
+        <li class="flex items-baseline gap-3 text-sm text-ink-muted"><span class="font-mono text-xs text-signal/70">03</span>Role-based access &amp; auth flows</li>
+        <li class="flex items-baseline gap-3 text-sm text-ink-muted"><span class="font-mono text-xs text-signal/70">04</span>Automated testing &amp; duplicate checks</li>
+        <li class="flex items-baseline gap-3 text-sm text-ink-muted"><span class="font-mono text-xs text-signal/70">05</span>Excel &amp; PDF reporting exports</li>
+        <li class="flex items-baseline gap-3 text-sm text-ink-muted"><span class="font-mono text-xs text-signal/70">06</span>React &amp; API integration handoffs</li>
+        <li class="flex items-baseline gap-3 text-sm text-ink-muted"><span class="font-mono text-xs text-signal/70">07</span>Query optimization &amp; caching awareness</li>
+        <li class="flex items-baseline gap-3 text-sm text-ink-muted"><span class="font-mono text-xs text-signal/70">08</span>Git &amp; Render/Vercel deployments</li>
+        <li class="flex items-baseline gap-3 text-sm text-ink-muted"><span class="font-mono text-xs text-signal/70">09</span>Requirements specs before coding</li>
+      </ol>
+    </section>
+
+    <!-- Additional Client Demos & APIs -->
+    <section id="shipping" class="rule-top container-page py-16 lg:py-20">
+      <div class="mb-8" data-reveal>
+        <p class="kicker mb-2">More Builds</p>
+        <h2 class="h-section">Demos, APIs &amp; Modules</h2>
+      </div>
+
+      <p class="measure mb-8 text-ink-muted" data-reveal>
+        Additional client review demos and backend repositories from my Django, DRF, and
+        full-stack work.
+      </p>
+
+      <div class="bento-grid" data-reveal-group>
+        <a href="https://dazingah-project.onrender.com/" class="bento-card bento-card--media lg:col-span-7" data-cursor="Demo" target="_blank" rel="noopener noreferrer">
+          <img src="public/assets/projects/dazingah-demo.webp.png" alt="Dazingah Project client review demo" width="1600" height="1000" loading="lazy" />
+          <div class="bento-card-body">
+            <span class="font-medium text-ink">dazingah-project.onrender.com</span>
+            <span class="caption">Dazingah Project · client review demo (private repo)</span>
+          </div>
+        </a>
+        <a href="https://github.com/Ebeagujohn/django-rest-api-headquarters" class="bento-card bento-card--media lg:col-span-5" data-cursor="Code" target="_blank" rel="noopener noreferrer">
+          <img src="public/assets/projects/drf-hq.webp" alt="Django REST API Headquarters repository preview" width="1600" height="1000" loading="lazy" />
+          <div class="bento-card-body">
+            <span class="font-medium text-ink">django-rest-api-headquarters</span>
+            <span class="caption">DRF inventory API · RequestLoggingMiddleware, pagination &amp; CRUD</span>
+          </div>
+        </a>
+        <a href="https://evs-project-hbxl.onrender.com/" class="bento-card bento-card--media lg:col-span-5" data-cursor="Demo" target="_blank" rel="noopener noreferrer">
+          <img src="public/assets/projects/evs-platform.webp.png" alt="EVS electronic voting demo" width="1600" height="1000" loading="lazy" />
+          <div class="bento-card-body">
+            <span class="font-medium text-ink">evs-project-hbxl.onrender.com</span>
+            <span class="caption">E-Voting platform · DB-enforced one vote per person &amp; live tallying</span>
+          </div>
+        </a>
+        <a href="https://github.com/Ebeagujohn/vtu-web-app" class="bento-card bento-card--media lg:col-span-7" data-cursor="Code" target="_blank" rel="noopener noreferrer">
+          <img src="public/assets/projects/nohasub-vtu.webp.png" alt="NOHASub VTU repository preview" width="1600" height="1000" loading="lazy" />
+          <div class="bento-card-body">
+            <span class="font-medium text-ink">vtu-web-app (NOHASub)</span>
+            <span class="caption">Django + DRF backend · airtime, data &amp; utility bill APIs</span>
+          </div>
+        </a>
+      </div>
+
+      <a href="https://github.com/Ebeagujohn/" class="btn mt-8" target="_blank" rel="noopener noreferrer">More repositories on GitHub →</a>
+    </section>
+
+    <!-- Technical Project -->
+    <section id="technical" class="rule-top container-page py-16 lg:py-20">
+      <div class="grid gap-8 lg:grid-cols-[2fr_3fr] lg:items-start">
+        <div data-reveal>
+          <p class="kicker mb-2">Technical Project</p>
+          <h2 class="h-section mb-4">E-Voting: Secure Electronic Voting Platform</h2>
+          <p class="measure mb-4 text-ink-muted">
+            An electronic voting system for academic elections with voter registration and digital
+            IDs, eligibility checks, role-based access, timed voting, and live tallying.
+          </p>
+          <p class="measure mb-4 text-ink-muted">
+            Integrity constraint: enforces one vote per person at the database level.
+          </p>
+          <div class="mt-2 flex flex-wrap items-center gap-3">
+            <a href="https://evs-project-hbxl.onrender.com/" class="btn-signal" target="_blank" rel="noopener noreferrer">Live demo →</a>
+            <a href="https://github.com/Ebeagujohn/evs-project" class="btn" target="_blank" rel="noopener noreferrer">Source on GitHub →</a>
+          </div>
+        </div>
+        <div class="evidence-frame" data-reveal>
+          <img
+            src="public/assets/projects/evs-platform.webp.png"
+            alt="E-Voting Secure Electronic Voting Platform interface"
+            width="1200" height="800" loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+<!-- Technical Capabilities -->
+    <section id="capabilities" class="rule-top container-page py-16 lg:py-20">
+      <div class="mb-6" data-reveal>
+        <p class="kicker mb-2">Technical Capabilities</p>
+        <h2 class="h-section">Where the evidence points</h2>
+      </div>
+
+      <div class="bento-grid" data-reveal-group>
+        <div class="bento-card lg:col-span-7">
+          <h3 class="mb-1 text-sm font-semibold text-ink">Backend &amp; Data</h3>
+          <ul class="flex flex-wrap gap-2">
+            <li class="tag">Python</li>
+            <li class="tag">Django</li>
+            <li class="tag">Django REST Framework</li>
+            <li class="tag">SQLite</li>
+            <li class="tag">Redis Caching</li>
+            <li class="tag">REST APIs</li>
+            <li class="tag">RBAC &amp; Auth</li>
+            <li class="tag">Automated Testing</li>
+            <li class="tag">Excel / PDF Exports</li>
+          </ul>
+        </div>
+        <div class="bento-card lg:col-span-5">
+          <h3 class="mb-1 text-sm font-semibold text-ink">Frontend &amp; Interfaces</h3>
+          <ul class="flex flex-wrap gap-2">
+            <li class="tag">React</li>
+            <li class="tag">JavaScript</li>
+            <li class="tag">HTML</li>
+            <li class="tag">CSS</li>
+            <li class="tag">Tailwind CSS</li>
+            <li class="tag">Responsive Design</li>
+          </ul>
+        </div>
+        <div class="bento-card lg:col-span-5">
+          <h3 class="mb-1 text-sm font-semibold text-ink">Engineering Workflow</h3>
+          <ul class="flex flex-wrap gap-2">
+            <li class="tag">Git</li>
+            <li class="tag">GitHub</li>
+            <li class="tag">Requirements Specs</li>
+            <li class="tag">Database Design (ERD)</li>
+            <li class="tag">Query Optimization</li>
+            <li class="tag">Debugging</li>
+          </ul>
+        </div>
+        <div class="bento-card lg:col-span-3">
+          <h3 class="mb-1 text-sm font-semibold text-ink">Deployment</h3>
+          <ul class="flex flex-wrap gap-2">
+            <li class="tag">Render</li>
+            <li class="tag">Vercel</li>
+            <li class="tag">Build Scripts</li>
+          </ul>
+        </div>
+        <div class="bento-card lg:col-span-4">
+          <h3 class="mb-1 text-sm font-semibold text-ink">Beyond Code</h3>
+          <ul class="flex flex-wrap gap-2">
+            <li class="tag">Technical Writing</li>
+            <li class="tag">AI Ethics</li>
+            <li class="tag">Structured Problem-Solving</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="rule-top about-section container-page py-16 lg:py-20" aria-label="About John">
+      <div class="about-top">
+        <div data-reveal>
+          <h2 class="about-statement">
+            <span class="block">I think before</span>
+            <span class="block">I build software</span>
+            <span class="block">that has to last.</span>
+          </h2>
+          <p class="measure mt-6 text-ink-muted sm:text-lg">
+            Four years of Philosophy taught me to question assumptions, read carefully, and ask
+            <em>why</em> before <em>how</em>. I bring that same habit into backend and full-stack
+            development—writing requirements before code, enforcing data integrity at the database
+            level, and understanding what ships instead of blindly trusting generated output.
+          </p>
+        </div>
+
+        <div class="fc-wrap" data-farhan-core aria-hidden="true">
+          <svg viewBox="0 0 480 520" data-farhan-core-svg>
+            <g class="fc-depth-back">
+              <g class="fc-cross" data-rest="0.55"><line x1="18" y1="24" x2="30" y2="24" /><line x1="24" y1="18" x2="24" y2="30" /></g>
+              <g class="fc-cross" data-rest="0.55"><line x1="450" y1="24" x2="462" y2="24" /><line x1="456" y1="18" x2="456" y2="30" /></g>
+              <g class="fc-cross" data-rest="0.55"><line x1="18" y1="500" x2="30" y2="500" /><line x1="24" y1="494" x2="24" y2="506" /></g>
+              <g class="fc-cross" data-rest="0.55"><line x1="450" y1="500" x2="462" y2="500" /><line x1="456" y1="494" x2="456" y2="506" /></g>
+
+              <g class="fc-ticks" data-rest="0.25">
+                <line x1="64" y1="486" x2="64" y2="494" /><line x1="114" y1="486" x2="114" y2="494" />
+                <line x1="164" y1="486" x2="164" y2="494" /><line x1="214" y1="486" x2="214" y2="494" />
+                <line x1="264" y1="486" x2="264" y2="494" /><line x1="314" y1="486" x2="314" y2="494" />
+                <line x1="364" y1="486" x2="364" y2="494" /><line x1="414" y1="486" x2="414" y2="494" />
+              </g>
+
+              <circle class="fc-ring" data-rest="0.18" cx="238" cy="268" r="150" />
+
+              <line class="fc-radial" data-rest="0.28" x1="238" y1="246" x2="238" y2="118" />
+              <line class="fc-radial-tick" data-rest="0.28" x1="228" y1="118" x2="248" y2="118" />
+              <text class="fc-frag-label" data-rest="0.4" x="252" y="121">R150</text>
+            </g>
+
+            <g class="fc-depth-front">
+              <path class="fc-path fc-path--minor" data-rest="0.14" pathLength="1" d="M392,108 Q460,240 410,372" />
+              <path class="fc-path fc-path--minor" data-rest="0.14" pathLength="1" d="M86,150 Q18,275 110,400" />
+
+              <path class="fc-path" data-path="frontend" data-rest="0.22" data-deform="1" data-start="238,268" data-c1="190,210" data-c2="130,175" data-end="86,150" pathLength="1" d="M238,268 C190,210 130,175 86,150" />
+              <path class="fc-path" data-path="systems" data-rest="0.22" pathLength="1" d="M238,268 C300,220 350,150 392,108" />
+              <path class="fc-path fc-path--primary" data-path="fullstack" data-rest="0.42" data-deform="1" data-start="238,268" data-c1="310,300" data-c2="370,345" data-end="410,372" pathLength="1" d="M238,268 C310,300 370,345 410,372" />
+              <path class="fc-path" data-path="product" data-rest="0.22" pathLength="1" d="M238,268 C175,320 140,365 110,400" />
+
+              <circle class="fc-pulse" data-pulse="frontend" r="4" cx="238" cy="268" />
+              <circle class="fc-pulse" data-pulse="systems" r="4" cx="238" cy="268" />
+              <circle class="fc-pulse" data-pulse="fullstack" r="4" cx="238" cy="268" />
+              <circle class="fc-pulse" data-pulse="product" r="4" cx="238" cy="268" />
+
+              <g class="fc-hub">
+                <rect x="221" y="251" width="34" height="34" />
+                <text x="238" y="273" text-anchor="middle">JE</text>
+                <text class="fc-hub-caption" data-rest="0.4" x="238" y="298" text-anchor="middle">CORE</text>
+              </g>
+
+              <g class="fc-node" data-node="frontend" data-cx="86" data-cy="150">
+                <circle class="fc-hit" cx="86" cy="150" r="26" />
+                <circle class="fc-dot" data-rest="0.8" cx="86" cy="150" r="5" />
+                <text class="fc-label" data-rest="0.8" x="86" y="126" text-anchor="middle">REACT</text>
+              </g>
+              <g class="fc-node" data-node="systems" data-cx="392" data-cy="108">
+                <circle class="fc-hit" cx="392" cy="108" r="24" />
+                <circle class="fc-dot" data-rest="0.8" cx="392" cy="108" r="5" />
+                <text class="fc-label" data-rest="0.8" x="392" y="84" text-anchor="middle">DJANGO</text>
+              </g>
+              <g class="fc-node" data-node="fullstack" data-cx="410" data-cy="372">
+                <circle class="fc-hit" cx="410" cy="372" r="27" />
+                <circle class="fc-dot fc-dot--primary" data-rest="0.95" cx="410" cy="372" r="6" />
+                <text class="fc-label" data-rest="0.9" x="410" y="402" text-anchor="middle">FULL-STACK</text>
+              </g>
+              <g class="fc-node" data-node="product" data-cx="110" data-cy="400">
+                <circle class="fc-hit" cx="110" cy="400" r="24" />
+                <circle class="fc-dot" data-rest="0.8" cx="110" cy="400" r="5" />
+                <text class="fc-label" data-rest="0.8" x="110" y="430" text-anchor="middle">AI ETHICS</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="about-triptych" data-reveal-group>
+        <div class="about-col">
+          <p class="about-label">How I work</p>
+          <div class="space-y-1.5 text-sm text-ink-muted">
+            <p>Requirements before code.</p>
+            <p>Understand the system before changing it.</p>
+            <p>Ship, test, and refine.</p>
+          </div>
+        </div>
+        <div class="about-col">
+          <p class="about-label">Current focus</p>
+          <div class="space-y-1.5 text-sm text-ink-muted">
+            <p>Django &amp; DRF backends</p>
+            <p>Full-stack web systems</p>
+            <p>AI ethics &amp; technical writing</p>
+          </div>
+        </div>
+        <div class="about-col">
+          <p class="about-label">Education</p>
+          <div class="space-y-1.5 text-sm text-ink-muted">
+            <p class="text-ink">B.A. Philosophy &middot; 4.48 CGPA</p>
+            <p>Nnamdi Azikiwe University, Awka</p>
+            <p>Best Graduating Student &middot; Class of 2025</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="rule-top contact-hero" data-reveal>
+      <div class="contact-veil" aria-hidden="true"></div>
+
+      <div class="container-page contact-main">
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <p class="kicker mb-3">Contact</p>
+            <h2 class="h-contact">
+              <span class="block">Let's build</span>
+              <span class="block">something</span>
+              <span class="block">that ships.</span>
+            </h2>
+            <p class="measure mt-5 mb-8 text-ink-muted sm:text-lg">
+              Open to freelance projects, Django/full-stack roles, and problems worth solving.
+              Tell me what you're building — I'll tell you if I can help.
+            </p>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a href="https://wa.me/2348167608522" class="btn-signal-lg" target="_blank" rel="noopener noreferrer">
+                Start a conversation
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 5 7 7-7 7" /></svg>
+              </a>
+              <div class="flex flex-wrap gap-x-5 gap-y-2">
+                <a href="https://github.com/Ebeagujohn/" class="text-sm font-medium text-ink hover:text-signal" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                <a href="https://www.linkedin.com/in/john-ebeagu/" class="text-sm font-medium text-ink hover:text-signal" target="_blank" rel="noopener noreferrer">LinkedIn →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-schematic" data-schematic aria-hidden="true">
+            <svg viewBox="0 0 480 460" data-schematic-svg>
+              <g class="sc-cross"><line x1="14" y1="20" x2="26" y2="20" /><line x1="20" y1="14" x2="20" y2="26" /></g>
+              <g class="sc-cross"><line x1="454" y1="20" x2="466" y2="20" /><line x1="460" y1="14" x2="460" y2="26" /></g>
+              <g class="sc-cross"><line x1="14" y1="440" x2="26" y2="440" /><line x1="20" y1="434" x2="20" y2="446" /></g>
+              <g class="sc-cross"><line x1="454" y1="440" x2="466" y2="440" /><line x1="460" y1="434" x2="460" y2="446" /></g>
+
+              <g class="sc-ticks">
+                <line x1="40" y1="448" x2="40" y2="456" /><line x1="80" y1="448" x2="80" y2="456" />
+                <line x1="120" y1="448" x2="120" y2="456" /><line x1="160" y1="448" x2="160" y2="456" />
+                <line x1="200" y1="448" x2="200" y2="456" /><line x1="240" y1="448" x2="240" y2="456" />
+                <line x1="280" y1="448" x2="280" y2="456" /><line x1="320" y1="448" x2="320" y2="456" />
+                <line x1="360" y1="448" x2="360" y2="456" /><line x1="400" y1="448" x2="400" y2="456" />
+                <line x1="440" y1="448" x2="440" y2="456" />
+              </g>
+
+              <path class="sc-path sc-path--primary" data-path="whatsapp" d="M100,230 L400,230" />
+              <path class="sc-path" data-path="email" d="M100,230 L210,230 L210,96 L374,96" />
+              <path class="sc-path" data-path="github" d="M100,230 L210,230 L210,364 L374,364" />
+              <path class="sc-path sc-path--minor" data-path="ui" d="M100,230 L160,230 L160,40 L214,40" />
+              <path class="sc-path sc-path--minor" data-path="api" d="M100,230 L160,230 L160,420 L214,420" />
+
+              <circle class="sc-pulse" data-pulse="whatsapp" r="4" cx="100" cy="230" />
+              <circle class="sc-pulse" data-pulse="email" r="4" cx="100" cy="230" />
+              <circle class="sc-pulse" data-pulse="github" r="4" cx="100" cy="230" />
+              <circle class="sc-pulse" data-pulse="ui" r="4" cx="100" cy="230" />
+              <circle class="sc-pulse" data-pulse="api" r="4" cx="100" cy="230" />
+
+              <g class="sc-hub">
+                <rect x="87" y="217" width="26" height="26" />
+                <text x="100" y="235" text-anchor="middle">JE</text>
+              </g>
+
+              <g class="sc-node" data-node="whatsapp" data-cx="400" data-cy="230">
+                <circle class="sc-hit" cx="400" cy="230" r="26" />
+                <circle class="sc-dot sc-dot--primary" cx="400" cy="230" r="6" />
+                <text class="sc-label" x="414" y="234">WhatsApp</text>
+              </g>
+              <g class="sc-node" data-node="email" data-cx="380" data-cy="96">
+                <circle class="sc-hit" cx="380" cy="96" r="24" />
+                <circle class="sc-dot" cx="380" cy="96" r="5" />
+                <text class="sc-label" x="392" y="100">LinkedIn</text>
+              </g>
+              <g class="sc-node" data-node="github" data-cx="380" data-cy="364">
+                <circle class="sc-hit" cx="380" cy="364" r="24" />
+                <circle class="sc-dot" cx="380" cy="364" r="5" />
+                <text class="sc-label" x="392" y="368">GitHub</text>
+              </g>
+              <g class="sc-node sc-node--minor" data-node="ui" data-cx="220" data-cy="40">
+                <circle class="sc-hit" cx="220" cy="40" r="20" />
+                <circle class="sc-dot sc-dot--minor" cx="220" cy="40" r="4" />
+                <text class="sc-label sc-label--minor" x="230" y="44">UI</text>
+              </g>
+              <g class="sc-node sc-node--minor" data-node="api" data-cx="220" data-cy="420">
+                <circle class="sc-hit" cx="220" cy="420" r="20" />
+                <circle class="sc-dot sc-dot--minor" cx="220" cy="420" r="4" />
+                <text class="sc-label sc-label--minor" x="230" y="424">API</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-page contact-rail">
+        <div class="grid gap-x-8 gap-y-4 sm:grid-cols-3">
+          <div class="rule-top pt-3">
+            <p class="kicker mb-1">Location</p>
+            <p class="text-sm text-ink">Nigeria</p>
+          </div>
+          <div class="rule-top pt-3">
+            <p class="kicker mb-1">Timezone</p>
+            <p class="text-sm text-ink">WAT (UTC+1)</p>
+          </div>
+          <div class="rule-top pt-3">
+            <p class="kicker mb-1">Work</p>
+            <p class="text-sm text-ink">Freelance, internships &amp; full-stack opportunities</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="rule-top container-page py-16 lg:py-20">
+      <p class="kicker mb-6">Questions</p>
+      <div class="faq-list">
+        <details class="faq-item" data-faq>
+          <summary class="faq-q">
+            <span>What kind of projects do you work on?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p class="measure text-sm leading-relaxed text-ink-muted">
+              I build Django and Django REST Framework backends, management dashboards,
+              role-based web applications, and full-stack tools with React frontends.
+              Examples include a transport record management system, a VTU utility platform,
+              and an electronic voting system with database-enforced integrity.
+            </p>
+          </div>
+        </details>
+        <details class="faq-item" data-faq>
+          <summary class="faq-q">
+            <span>Are you available for freelance work or employment?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p class="measure text-sm leading-relaxed text-ink-muted">
+              Yes. I'm open to freelance projects, backend/full-stack internships, and software
+              development opportunities — remote or based in Nigeria.
+            </p>
+          </div>
+        </details>
+        <details class="faq-item" data-faq>
+          <summary class="faq-q">
+            <span>What technologies do you work with?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p class="measure text-sm leading-relaxed text-ink-muted">
+              My core stack is Python, Django, Django REST Framework, SQLite, HTML, CSS,
+              JavaScript, and React. I also work with Redis caching, Git/GitHub, automated
+              testing, Excel/PDF reporting, and Render/Vercel deployments.
+            </p>
+          </div>
+        </details>
+        <details class="faq-item" data-faq>
+          <summary class="faq-q">
+            <span>How does a Philosophy degree help with software engineering?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p class="measure text-sm leading-relaxed text-ink-muted">
+              It trains you to question assumptions, read specs carefully, and ask why before
+              how. That translates directly into writing clearer requirements, catching edge
+              cases early, and designing systems that solve the actual business problem.
+            </p>
+          </div>
+        </details>
+        <details class="faq-item" data-faq>
+          <summary class="faq-q">
+            <span>What's the best way to contact you?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p class="measure text-sm leading-relaxed text-ink-muted">
+              WhatsApp at
+              <a href="https://wa.me/2348167608522" class="text-ink hover:text-signal" target="_blank" rel="noopener noreferrer">+234 816 760 8522</a>
+              is the fastest way to reach me. You can also connect with me on
+              <a href="https://www.linkedin.com/in/john-ebeagu/" class="text-ink hover:text-signal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              or browse my code on
+              <a href="https://github.com/Ebeagujohn/" class="text-ink hover:text-signal" target="_blank" rel="noopener noreferrer">GitHub</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <path id="wm-F" d="M0,10L10,0L117,0L126,9L126,27L117,36L40,36L40,72L97,72L106,81L106,99L97,108L40,108L40,170L30,180L10,180L0,170Z" />
+      <path id="wm-A" d="M73.3,6.4L83,0L97,0L106.7,6.4L176.1,170.8L170,180L145.8,180L132.2,171L128.4,162L51.6,162L47.8,171L34.2,180L10,180L3.9,170.8ZM93.9,80.3L86.1,80.3L70.7,116.8L76.8,126L103.2,126L109.3,116.8Z" />
+      <path id="wm-O" d="M36,0L120,0L156,36L156,144L120,180L36,180L0,144L0,36ZM57.1,36L36,57.1L36,122.9L57.1,144L98.9,144L120,122.9L120,57.1L98.9,36Z" />
+      <path id="wm-B" d="M0,10L10,0L116,0L140,24L140,68L122,86L146,110L146,152L118,180L10,180L0,170ZM40,45L49,36L102,36L108,42L108,66L102,72L49,72L40,63ZM40,117L49,108L106,108L112,114L112,138L106,144L49,144L40,135Z" />
+      <path id="wm-R" d="M0,10L10,0L84,0C114,0 134,21.6 134,54C134,68.1 128.3,80.2 120.2,89.3L154.2,170.8L148,180L124,180L110.2,170.8L84,108L40,108L40,170L30,180L10,180L0,170ZM40,45L49,36L84,36C92.4,36 98,43.2 98,54C98,64.8 89.6,72 84,72L49,72L40,63Z" />
+      <path id="wm-H" d="M0,10L10,0L30,0L40,10L40,72L106,72L106,10L116,0L136,0L146,10L146,170L136,180L116,180L106,170L106,108L40,108L40,170L30,180L10,180L0,170Z" />
+      <path id="wm-N" d="M0,10L10,0L40,0L110,106L110,10L120,0L140,0L150,10L150,170L140,180L110,180L40,74L40,170L30,180L10,180L0,170Z" />
+      <path id="wm-S" d="M0,10L10,0L125,0L134,9L134,27L125,36L40,36L40,72L124,72L134,82L134,170L124,180L9,180L0,171L0,153L9,144L94,144L94,108L10,108L0,98Z" />
+      <path id="wm-E" d="M0,10L10,0L117,0L126,9L126,27L117,36L40,36L40,72L97,72L106,81L106,99L97,108L40,108L40,144L117,144L126,153L126,171L117,180L10,180L0,170Z" />
+      <path id="wm-G" d="M36,0L120,0L148.9,28.9L146,36L57.1,36L36,57.1L36,122.9L57.1,144L120,144L120,108L89,108L80,99L80,81L89,72L146,72L156,82L156,144L120,180L36,180L0,144L0,36Z" />
+      <path id="wm-U" d="M0,10L10,0L30,0L40,10L40,122.9L61.1,144L84.9,144L106,122.9L106,10L116,0L136,0L146,10L146,144L110,180L36,180L0,144Z" />
+      <path id="wm-J" d="M64,10L74,0L94,0L104,10L104,144L68,180L9,180L0,171L0,153L9,144L42.9,144L64,122.9Z" />
+    </defs>
+  </svg>
+
+  <footer class="site-footer rule-top">
+    <div class="footer-dissolve" aria-hidden="true"></div>
+
+    <div class="footer-wordmark" role="img" aria-label="John Ebeagu">
+      <svg
+        class="footer-wordmark-desktop hidden lg:block"
+        data-wordmark
+        data-ink-radius="171"
+        viewBox="0 0 1804 324"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="wm-ink-warp-d" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="warped" />
+            <feGaussianBlur in="warped" stdDeviation="4" result="soft" />
+            <feComponentTransfer in="soft">
+              <feFuncA type="linear" slope="3.4" intercept="-0.95" />
+            </feComponentTransfer>
+          </filter>
+          <mask id="wm-ink-mask-d" maskUnits="userSpaceOnUse" x="0" y="0" width="1804" height="324">
+            <g filter="url(#wm-ink-warp-d)">
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" />
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" opacity="0.85" />
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" opacity="0.7" />
+            </g>
+          </mask>
+        </defs>
+
+        <!-- rulers sit below the glyph layer, so no rule can cut a letter -->
+        <g class="wm-rulers">
+          <line class="wm-datum" x1="0" y1="30" x2="1804" y2="30" />
+          <line class="wm-datum" x1="0" y1="294" x2="1804" y2="294" />
+          <g class="wm-tick" data-edge="top"><line x1="14" y1="0" x2="14" y2="11" /><line x1="62" y1="0" x2="62" y2="5" /><line x1="110" y1="0" x2="110" y2="5" /><line x1="158" y1="0" x2="158" y2="5" /><line x1="206" y1="0" x2="206" y2="5" /><line x1="254" y1="0" x2="254" y2="11" /><line x1="302" y1="0" x2="302" y2="5" /><line x1="350" y1="0" x2="350" y2="5" /><line x1="398" y1="0" x2="398" y2="5" /><line x1="446" y1="0" x2="446" y2="5" /><line x1="494" y1="0" x2="494" y2="11" /><line x1="542" y1="0" x2="542" y2="5" /><line x1="590" y1="0" x2="590" y2="5" /><line x1="638" y1="0" x2="638" y2="5" /><line x1="686" y1="0" x2="686" y2="5" /><line x1="734" y1="0" x2="734" y2="11" /><line x1="782" y1="0" x2="782" y2="5" /><line x1="830" y1="0" x2="830" y2="5" /><line x1="878" y1="0" x2="878" y2="5" /><line x1="926" y1="0" x2="926" y2="5" /><line x1="974" y1="0" x2="974" y2="11" /><line x1="1022" y1="0" x2="1022" y2="5" /><line x1="1070" y1="0" x2="1070" y2="5" /><line x1="1118" y1="0" x2="1118" y2="5" /><line x1="1166" y1="0" x2="1166" y2="5" /><line x1="1214" y1="0" x2="1214" y2="11" /><line x1="1262" y1="0" x2="1262" y2="5" /><line x1="1310" y1="0" x2="1310" y2="5" /><line x1="1358" y1="0" x2="1358" y2="5" /><line x1="1406" y1="0" x2="1406" y2="5" /><line x1="1454" y1="0" x2="1454" y2="11" /><line x1="1502" y1="0" x2="1502" y2="5" /><line x1="1550" y1="0" x2="1550" y2="5" /><line x1="1598" y1="0" x2="1598" y2="5" /><line x1="1646" y1="0" x2="1646" y2="5" /><line x1="1694" y1="0" x2="1694" y2="11" /><line x1="1742" y1="0" x2="1742" y2="5" /><line x1="1790" y1="0" x2="1790" y2="5" /></g>
+          <g class="wm-tick" data-edge="bottom"><line x1="14" y1="324" x2="14" y2="313" /><line x1="62" y1="324" x2="62" y2="319" /><line x1="110" y1="324" x2="110" y2="319" /><line x1="158" y1="324" x2="158" y2="319" /><line x1="206" y1="324" x2="206" y2="319" /><line x1="254" y1="324" x2="254" y2="313" /><line x1="302" y1="324" x2="302" y2="319" /><line x1="350" y1="324" x2="350" y2="319" /><line x1="398" y1="324" x2="398" y2="319" /><line x1="446" y1="324" x2="446" y2="319" /><line x1="494" y1="324" x2="494" y2="313" /><line x1="542" y1="324" x2="542" y2="319" /><line x1="590" y1="324" x2="590" y2="319" /><line x1="638" y1="324" x2="638" y2="319" /><line x1="686" y1="324" x2="686" y2="319" /><line x1="734" y1="324" x2="734" y2="313" /><line x1="782" y1="324" x2="782" y2="319" /><line x1="830" y1="324" x2="830" y2="319" /><line x1="878" y1="324" x2="878" y2="319" /><line x1="926" y1="324" x2="926" y2="319" /><line x1="974" y1="324" x2="974" y2="313" /><line x1="1022" y1="324" x2="1022" y2="319" /><line x1="1070" y1="324" x2="1070" y2="319" /><line x1="1118" y1="324" x2="1118" y2="319" /><line x1="1166" y1="324" x2="1166" y2="319" /><line x1="1214" y1="324" x2="1214" y2="313" /><line x1="1262" y1="324" x2="1262" y2="319" /><line x1="1310" y1="324" x2="1310" y2="319" /><line x1="1358" y1="324" x2="1358" y2="319" /><line x1="1406" y1="324" x2="1406" y2="319" /><line x1="1454" y1="324" x2="1454" y2="313" /><line x1="1502" y1="324" x2="1502" y2="319" /><line x1="1550" y1="324" x2="1550" y2="319" /><line x1="1598" y1="324" x2="1598" y2="319" /><line x1="1646" y1="324" x2="1646" y2="319" /><line x1="1694" y1="324" x2="1694" y2="313" /><line x1="1742" y1="324" x2="1742" y2="319" /><line x1="1790" y1="324" x2="1790" y2="319" /></g>
+          <g class="wm-cross"><line x1="10" y1="16" x2="22" y2="16" /><line x1="16" y1="10" x2="16" y2="22" /></g>
+          <g class="wm-cross"><line x1="1782" y1="16" x2="1794" y2="16" /><line x1="1788" y1="10" x2="1788" y2="22" /></g>
+          <g class="wm-cross"><line x1="10" y1="308" x2="22" y2="308" /><line x1="16" y1="302" x2="16" y2="314" /></g>
+          <g class="wm-cross"><line x1="1782" y1="308" x2="1794" y2="308" /><line x1="1788" y1="302" x2="1788" y2="314" /></g>
+        </g>
+
+        <!-- glyph geometry: closed block contours, hairline stroke -->
+        <g class="wm-outline">
+          <use href="#wm-J" x="28" y="72" />
+          <use href="#wm-O" x="160" y="72" />
+          <use href="#wm-H" x="344" y="72" />
+          <use href="#wm-N" x="518" y="72" />
+          <use href="#wm-E" x="756" y="72" />
+          <use href="#wm-B" x="910" y="72" />
+          <use href="#wm-E" x="1084" y="72" />
+          <use href="#wm-A" x="1238" y="72" />
+          <use href="#wm-G" x="1446" y="72" />
+          <use href="#wm-U" x="1630" y="72" />
+        </g>
+
+        <g class="wm-extension">
+          <line x1="28" y1="30" x2="28" y2="62" /><line x1="28" y1="262" x2="28" y2="294" />
+          <line x1="132" y1="30" x2="132" y2="62" /><line x1="132" y1="262" x2="132" y2="294" />
+          <line x1="160" y1="30" x2="160" y2="62" /><line x1="160" y1="262" x2="160" y2="294" />
+          <line x1="316" y1="30" x2="316" y2="62" /><line x1="316" y1="262" x2="316" y2="294" />
+          <line x1="344" y1="30" x2="344" y2="62" /><line x1="344" y1="262" x2="344" y2="294" />
+          <line x1="490" y1="30" x2="490" y2="62" /><line x1="490" y1="262" x2="490" y2="294" />
+          <line x1="518" y1="30" x2="518" y2="62" /><line x1="518" y1="262" x2="518" y2="294" />
+          <line x1="668" y1="30" x2="668" y2="62" /><line x1="668" y1="262" x2="668" y2="294" />
+          <line x1="756" y1="30" x2="756" y2="62" /><line x1="756" y1="262" x2="756" y2="294" />
+          <line x1="882" y1="30" x2="882" y2="62" /><line x1="882" y1="262" x2="882" y2="294" />
+          <line x1="910" y1="30" x2="910" y2="62" /><line x1="910" y1="262" x2="910" y2="294" />
+          <line x1="1056" y1="30" x2="1056" y2="62" /><line x1="1056" y1="262" x2="1056" y2="294" />
+          <line x1="1084" y1="30" x2="1084" y2="62" /><line x1="1084" y1="262" x2="1084" y2="294" />
+          <line x1="1210" y1="30" x2="1210" y2="62" /><line x1="1210" y1="262" x2="1210" y2="294" />
+          <line x1="1238" y1="30" x2="1238" y2="62" /><line x1="1238" y1="262" x2="1238" y2="294" />
+          <line x1="1418" y1="30" x2="1418" y2="62" /><line x1="1418" y1="262" x2="1418" y2="294" />
+          <line x1="1446" y1="30" x2="1446" y2="62" /><line x1="1446" y1="262" x2="1446" y2="294" />
+          <line x1="1602" y1="30" x2="1602" y2="62" /><line x1="1602" y1="262" x2="1602" y2="294" />
+          <line x1="1630" y1="30" x2="1630" y2="62" /><line x1="1630" y1="262" x2="1630" y2="294" />
+          <line x1="1776" y1="30" x2="1776" y2="62" /><line x1="1776" y1="262" x2="1776" y2="294" />
+        </g>
+
+        <!-- hover fill: the same geometry, filled, revealed through the ink mask -->
+        <g class="wm-fill" mask="url(#wm-ink-mask-d)">
+          <use href="#wm-J" x="28" y="72" />
+          <use href="#wm-O" x="160" y="72" />
+          <use href="#wm-H" x="344" y="72" />
+          <use href="#wm-N" x="518" y="72" />
+          <use href="#wm-E" x="756" y="72" />
+          <use href="#wm-B" x="910" y="72" />
+          <use href="#wm-E" x="1084" y="72" />
+          <use href="#wm-A" x="1238" y="72" />
+          <use href="#wm-G" x="1446" y="72" />
+          <use href="#wm-U" x="1630" y="72" />
+        </g>
+
+        <rect class="wm-joint" x="620" y="140" width="8" height="8" />
+        <rect class="wm-joint" x="200" y="248" width="8" height="8" />
+        <rect class="wm-joint" x="1522" y="140" width="8" height="8" />
+        <rect class="wm-joint" x="1174" y="176" width="8" height="8" />
+      </svg>
+
+      <svg
+        class="footer-wordmark-mobile lg:hidden"
+        data-wordmark
+        data-ink-radius="171"
+        viewBox="0 0 1076 624"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="wm-ink-warp-m" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="11" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" result="warped" />
+            <feGaussianBlur in="warped" stdDeviation="4" result="soft" />
+            <feComponentTransfer in="soft">
+              <feFuncA type="linear" slope="3.4" intercept="-0.95" />
+            </feComponentTransfer>
+          </filter>
+          <mask id="wm-ink-mask-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1076" height="624">
+            <g filter="url(#wm-ink-warp-m)">
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" />
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" opacity="0.85" />
+              <circle class="wm-blob" cx="-400" cy="-400" r="0" fill="#fff" opacity="0.7" />
+            </g>
+          </mask>
+        </defs>
+
+        <!-- rulers sit below the glyph layer, so no rule can cut a letter -->
+        <g class="wm-rulers">
+          <line class="wm-datum" x1="0" y1="30" x2="1076" y2="30" />
+          <line class="wm-datum" x1="0" y1="294" x2="1076" y2="294" />
+          <line class="wm-datum" x1="0" y1="330" x2="1076" y2="330" />
+          <line class="wm-datum" x1="0" y1="594" x2="1076" y2="594" />
+          <g class="wm-tick" data-edge="top"><line x1="10" y1="0" x2="10" y2="11" /><line x1="58" y1="0" x2="58" y2="5" /><line x1="106" y1="0" x2="106" y2="5" /><line x1="154" y1="0" x2="154" y2="5" /><line x1="202" y1="0" x2="202" y2="5" /><line x1="250" y1="0" x2="250" y2="11" /><line x1="298" y1="0" x2="298" y2="5" /><line x1="346" y1="0" x2="346" y2="5" /><line x1="394" y1="0" x2="394" y2="5" /><line x1="442" y1="0" x2="442" y2="5" /><line x1="490" y1="0" x2="490" y2="11" /><line x1="538" y1="0" x2="538" y2="5" /><line x1="586" y1="0" x2="586" y2="5" /><line x1="634" y1="0" x2="634" y2="5" /><line x1="682" y1="0" x2="682" y2="5" /><line x1="730" y1="0" x2="730" y2="11" /><line x1="778" y1="0" x2="778" y2="5" /><line x1="826" y1="0" x2="826" y2="5" /><line x1="874" y1="0" x2="874" y2="5" /><line x1="922" y1="0" x2="922" y2="5" /><line x1="970" y1="0" x2="970" y2="11" /><line x1="1018" y1="0" x2="1018" y2="5" /><line x1="1066" y1="0" x2="1066" y2="5" /></g>
+          <g class="wm-tick" data-edge="bottom"><line x1="10" y1="624" x2="10" y2="613" /><line x1="58" y1="624" x2="58" y2="619" /><line x1="106" y1="624" x2="106" y2="619" /><line x1="154" y1="624" x2="154" y2="619" /><line x1="202" y1="624" x2="202" y2="619" /><line x1="250" y1="624" x2="250" y2="613" /><line x1="298" y1="624" x2="298" y2="619" /><line x1="346" y1="624" x2="346" y2="619" /><line x1="394" y1="624" x2="394" y2="619" /><line x1="442" y1="624" x2="442" y2="619" /><line x1="490" y1="624" x2="490" y2="613" /><line x1="538" y1="624" x2="538" y2="619" /><line x1="586" y1="624" x2="586" y2="619" /><line x1="634" y1="624" x2="634" y2="619" /><line x1="682" y1="624" x2="682" y2="619" /><line x1="730" y1="624" x2="730" y2="613" /><line x1="778" y1="624" x2="778" y2="619" /><line x1="826" y1="624" x2="826" y2="619" /><line x1="874" y1="624" x2="874" y2="619" /><line x1="922" y1="624" x2="922" y2="619" /><line x1="970" y1="624" x2="970" y2="613" /><line x1="1018" y1="624" x2="1018" y2="619" /><line x1="1066" y1="624" x2="1066" y2="619" /></g>
+          <g class="wm-cross"><line x1="10" y1="16" x2="22" y2="16" /><line x1="16" y1="10" x2="16" y2="22" /></g>
+          <g class="wm-cross"><line x1="1054" y1="16" x2="1066" y2="16" /><line x1="1060" y1="10" x2="1060" y2="22" /></g>
+          <g class="wm-cross"><line x1="10" y1="608" x2="22" y2="608" /><line x1="16" y1="602" x2="16" y2="614" /></g>
+          <g class="wm-cross"><line x1="1054" y1="608" x2="1066" y2="608" /><line x1="1060" y1="602" x2="1060" y2="614" /></g>
+        </g>
+
+        <!-- glyph geometry: closed block contours, hairline stroke -->
+        <g class="wm-outline">
+          <use href="#wm-J" x="218" y="72" />
+          <use href="#wm-O" x="350" y="72" />
+          <use href="#wm-H" x="534" y="72" />
+          <use href="#wm-N" x="708" y="72" />
+          <use href="#wm-E" x="28" y="372" />
+          <use href="#wm-B" x="182" y="372" />
+          <use href="#wm-E" x="356" y="372" />
+          <use href="#wm-A" x="510" y="372" />
+          <use href="#wm-G" x="718" y="372" />
+          <use href="#wm-U" x="902" y="372" />
+        </g>
+
+        <g class="wm-extension">
+          <line x1="218" y1="30" x2="218" y2="62" /><line x1="218" y1="262" x2="218" y2="294" />
+          <line x1="322" y1="30" x2="322" y2="62" /><line x1="322" y1="262" x2="322" y2="294" />
+          <line x1="350" y1="30" x2="350" y2="62" /><line x1="350" y1="262" x2="350" y2="294" />
+          <line x1="506" y1="30" x2="506" y2="62" /><line x1="506" y1="262" x2="506" y2="294" />
+          <line x1="534" y1="30" x2="534" y2="62" /><line x1="534" y1="262" x2="534" y2="294" />
+          <line x1="680" y1="30" x2="680" y2="62" /><line x1="680" y1="262" x2="680" y2="294" />
+          <line x1="708" y1="30" x2="708" y2="62" /><line x1="708" y1="262" x2="708" y2="294" />
+          <line x1="858" y1="30" x2="858" y2="62" /><line x1="858" y1="262" x2="858" y2="294" />
+          <line x1="28" y1="330" x2="28" y2="362" /><line x1="28" y1="562" x2="28" y2="594" />
+          <line x1="154" y1="330" x2="154" y2="362" /><line x1="154" y1="562" x2="154" y2="594" />
+          <line x1="182" y1="330" x2="182" y2="362" /><line x1="182" y1="562" x2="182" y2="594" />
+          <line x1="328" y1="330" x2="328" y2="362" /><line x1="328" y1="562" x2="328" y2="594" />
+          <line x1="356" y1="330" x2="356" y2="362" /><line x1="356" y1="562" x2="356" y2="594" />
+          <line x1="482" y1="330" x2="482" y2="362" /><line x1="482" y1="562" x2="482" y2="594" />
+          <line x1="510" y1="330" x2="510" y2="362" /><line x1="510" y1="562" x2="510" y2="594" />
+          <line x1="690" y1="330" x2="690" y2="362" /><line x1="690" y1="562" x2="690" y2="594" />
+          <line x1="718" y1="330" x2="718" y2="362" /><line x1="718" y1="562" x2="718" y2="594" />
+          <line x1="874" y1="330" x2="874" y2="362" /><line x1="874" y1="562" x2="874" y2="594" />
+          <line x1="902" y1="330" x2="902" y2="362" /><line x1="902" y1="562" x2="902" y2="594" />
+          <line x1="1048" y1="330" x2="1048" y2="362" /><line x1="1048" y1="562" x2="1048" y2="594" />
+        </g>
+
+        <!-- hover fill: the same geometry, filled, revealed through the ink mask -->
+        <g class="wm-fill" mask="url(#wm-ink-mask-m)">
+          <use href="#wm-J" x="218" y="72" />
+          <use href="#wm-O" x="350" y="72" />
+          <use href="#wm-H" x="534" y="72" />
+          <use href="#wm-N" x="708" y="72" />
+          <use href="#wm-E" x="28" y="372" />
+          <use href="#wm-B" x="182" y="372" />
+          <use href="#wm-E" x="356" y="372" />
+          <use href="#wm-A" x="510" y="372" />
+          <use href="#wm-G" x="718" y="372" />
+          <use href="#wm-U" x="902" y="372" />
+        </g>
+
+        <rect class="wm-joint" x="810" y="140" width="8" height="8" />
+        <rect class="wm-joint" x="390" y="248" width="8" height="8" />
+        <rect class="wm-joint" x="794" y="440" width="8" height="8" />
+        <rect class="wm-joint" x="446" y="476" width="8" height="8" />
+      </svg>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/motion.js"></script>
+</body>
+</html>
